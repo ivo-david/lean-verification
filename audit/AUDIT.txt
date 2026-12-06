@@ -1,0 +1,23 @@
+Verification report
+===================
+
+The 27 November 2026 audit rebuilt the project sources with Lean 4.35.0
+and the locked Mathlib cache. All 45 modules compiled, including the two
+audit targets. The strict audit scanned 43 library modules and checked
+1,811 declarations, including 1,544 theorems and all 30 named claims.
+Dependencies were limited to propext, Classical.choice and Quot.sound.
+All five deliberate rejection tests passed. An independent check also
+re-elaborated the three whole-section and hexagon proof modules and
+restated their principal geometric conclusions.
+
+results.json records the compiler, dependency revisions, module results
+and rejection tests from that audit. It describes the audited proof
+snapshot before the release's documentation and reference cleanup.
+The release preserves every Lean declaration and proof. SOURCE.md
+records the current reference hash and explains which line numbers the
+claims ledger uses.
+
+To reproduce the checks, run lake exe cache get, followed by
+python audit.py --negative-test. The audit writes a separate results.json
+and diagnostic logs for the current inputs. The pinned Lean kernel and
+compiled Mathlib dependencies are part of the trusted base.

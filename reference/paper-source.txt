@@ -1,0 +1,3434 @@
+\documentclass[12pt,reqno]{article}
+
+% Core AMS
+\usepackage{amsmath,amsthm,amssymb,amsfonts}
+\usepackage[normalem]{ulem}
+% Graphics
+\usepackage{graphicx}
+\usepackage[usenames]{color}
+\usepackage{verbatim}
+
+\usepackage{authblk}
+
+\usepackage{hyperref}
+
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{tikz-3dplot}
+\usetikzlibrary{calc,intersections}
+\usepackage{subcaption}   
+\usepackage{pdfpages}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{claim}[theorem]{Claim}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newtheorem{example}{Example}
+
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newtheorem*{remark*}{Remark}
+
+
+
+
+
+
+
+
+
+
+
+\begin{document} 
+
+
+\title{How Many Different Regular $n$-gons Can Be Inscribed in a Cube?}
+
+\author{Ivo Fagundes David de Oliveira and Tanya Khovanova}
+
+\maketitle
+
+\begin{abstract}
+Which regular polygons can have all their vertices on the surface of a cube, without lying in a single face? A known classification allows triangles through nonagons, together with dodecagons. We investigate the possible side lengths of these polygons in the unit cube. Our constructions use cube cross-sections, homotheties, a doubling procedure, and tilting planes. They produce continuous families of triangles, squares, pentagons, and hexagons, as well as three noncongruent heptagons, two noncongruent octagons, a nonagon, and a dodecagon.
+\end{abstract}
+
+
+
+\section{Introduction}
+
+Here is a famous folklore puzzle:
+\begin{quote}
+    Picture a transparent cube floating in space. You may place tiny drops of paint anywhere on its surface, provided they are \textit{not} all on the same face. Place some number $n$ of paint drops so that they lie at the vertices of a regular $n$-gon.
+
+    What is the largest possible value of $n$ for which such a configuration exists?
+\end{quote}
+Here is a solution to this puzzle. We can't have more than two points on the same face, because three non-collinear points define a plane, and our polygon will lie on one face. It follows that $n\leq12$. On the other hand, a regular dodecagon can be constructed as we show in Section~\ref{sec:doubling}, so the answer to the puzzle is $12$.
+
+The following natural question appeared as Problem 12195, ``Regular Polygons Inscribed in a Cube,'' in \emph{The American Mathematical Monthly} in 2020 \cite{AMM12195problem}. It was proposed by Joseph DeVincentis, James Tilley, and Stan Wagon.
+
+\begin{quote}
+    For which $n \ge 3$ can the vertices of a regular $n$-gon lie on the surface of a cube, without all lying on one face?
+\end{quote}
+
+A composite solution by Eugen J.~Iona\c{s}cu and Yury J.~Ionin appeared in 2022~\cite{AMM12195}. They proved that a regular $n$-gon can be inscribed in a cube if and only if
+\[
+3\leq n\leq 9
+\qquad\text{or}\qquad
+n=12.
+\]
+
+Their solution gives constructions for $n=5,7,9$ using suitable triangular, trapezoidal, and hexagonal cross-sections. It also obtains the octagon and dodecagon by truncating regular square and hexagonal cross-sections. It also proves that decagons and undecagons are impossible.
+
+In this paper, we are interested in all possible sizes of regular $n$-gons that can be inscribed in a cube. More precisely, here is our question.
+
+\begin{quote}
+    Given $n$, in the range from $3$ to $12$, what are the side lengths of the regular $n$-gon that can be inscribed in the unit cube, without all lying on one face?
+\end{quote}
+
+We calculated all possible sizes that a regular $n$-gon inscribed in a cube might have. Table~\ref{tab:summary} provides the count of how many different sizes are possible.
+
+\begin{table}[h]
+\centering
+\small 
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{l | cccccccccc}
+\textbf{$n$} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} \\
+\hline
+%$n$-gon possible? & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & X & X & \checkmark \\
+number of possible side lengths & $\infty$ & $\infty$ & $\infty$ & $\infty$ & $3$ & $2$ & $1$ & 0 & 0 & $1$ \\
+\end{tabular}
+\caption{Summary}
+\label{tab:summary}
+\end{table}
+
+A short atlas of our findings is represented in Figure \ref{fig:atlas} which maps constructions of regular n-gons of all possible sizes. This atlas is expanded in Appendix \ref{app:atlas_expanded}.
+
+\begin{figure}[p]
+\centering
+\def\atlasfile{atlas.pdf}
+
+
+
+\includegraphics[
+  width=\linewidth,
+  height=0.84\textheight,
+  keepaspectratio
+]{\atlasfile}
+\caption{Atlas of the constructions of regular polygons in the unit cube.
+Solid outlines show the largest members; dashed outlines show the smallest
+isolated sizes or $5\%$ of the maximal side length in continuous families.
+The dotted outline shows the intermediate heptagon. Curves trace the vertices
+of the displayed constructions; $s$ and $A$ denote side length and area.}
+\label{fig:atlas}
+\end{figure}
+
+Some prior work was done in an online discussion begun in 2019 that contains the exact value of the largest possible side length of an inscribed regular pentagon~\cite{FreeMathHelpPentagon}. More generally, Firsching's paper \emph{Computing Maximal Copies of Polyhedra Contained in a Polyhedron} gives a quadratic-optimization framework for finding the largest similar copy of one polyhedron inside another and for recovering possible exact algebraic answers from high-precision numerical solutions~\cite{Firsching}.
+
+Our paper is organized as follows. We start with preliminaries in Section~\ref{sec:prelim}. The rest of the paper is divided into sections based on concepts and geometric ideas.
+
+In Section~\ref{sec:crosssections}, we describe regular polygons that can be cross-sections of the cube and prove that the largest equilateral triangle inscribed in the cube has side length $\sqrt2$. In Section~\ref{sec:doubling}, we describe the doubling procedure that allows us to find a series of inscribed hexagons, one octagon, and one dodecagon. We show that the dodecagon is unique.
+
+In Section~\ref{sec:oddnumberofsides}, we concentrate on special properties of regular polygons with an odd number of sides. The fact that such polygons don't have parallel edges allows for a simple proof that the undecagon can't be inscribed in a cube. It also allows us to describe how vertices of a heptagon and a nonagon are distributed between consecutive sides of a cross-section.
+
+One way to construct small inscribed polygons is to begin with triangular cross-sections near a cube corner. We use this idea in Section~\ref{sec:triangle-inscription} to build a family of squares with side length in the range $(0,\frac{3\sqrt2}{4}]$, a family of pentagons with side length in the range $(0,\sqrt{2\sqrt5-4}]$, and a family of hexagons with side length in the range $(0,\frac{\sqrt2}{2}]$. We show that the latter side length is the largest possible for an inscribed regular hexagon.
+
+In Section~\ref{sec:triangle-inscription-almost}, we inscribe a regular heptagon in an isosceles triangle so that one vertex is not on the perimeter of the triangle. Then we inscribe such a triangle in a cube and homothetically extend it until the vertex not on the triangle reaches the surface of the cube, allowing us to inscribe a heptagon in the cube. We use the same idea to find a different inscribed heptagon in the cube and to find one nonagon. Such a nonagon is unique.
+
+In Section~\ref{sec:second-pentagon-family}, we tilt the cross-sectioning plane to get a family of inscribed pentagons with the side length in a range from approximately $0.626$ to $\frac{\sqrt2+\sqrt6+\sqrt{10}-\sqrt{30}}{2} \approx0.774$; the new range overlaps with the range we built in Section~\ref{sec:triangle-inscription}, providing the possibilities for the length from $0$ to $\frac{\sqrt2+\sqrt6+\sqrt{10}-\sqrt{30}}{2}$. The latter is the largest possible length of a regular pentagon inscribed in the unit cube.
+
+In Section~\ref{sec:last-heptagon}, we explain how to find the third regular heptagon inscribed in the unit cube. The three heptagons correspond to cross-sections with 4, 5, and 6 sides.
+
+In Section~\ref{sec:another-octagon}, we tilt a plane through the center of the cube to construct a second inscribed regular octagon. Additional AI calculations and classification arguments are collected in Appendix~\ref{app:calculations}.
+
+
+
+
+\section{Preliminaries}
+\label{sec:prelim}
+
+Throughout the paper, unless stated otherwise, we use the unit cube $[0,1]^3$ for coordinate calculations, and we denote the vertices of a regular $n$-gon by
+\[
+V_0,\ V_1,\ \ldots\,\ V_{n-1}
+\]
+in cyclic order, with indices understood modulo $n$.
+
+Suppose we have a regular $n$-gon with circumradius $R$ and apothem $r$. By the way, the \textit{apothem} is the distance from the center of the polygon to any of its sides. Thus, $r = R\cos \frac{180^\circ}{n}$. In particular, the midpoints of the sides of the given regular $n$-gon form another regular $n$-gon with circumradius $r$.
+
+We are looking at regular polygons non-trivially inscribed in the unit cube, that is, not all vertices of the polygon lie on the same face. We consider these polygons up to congruence. Equivalently, we want to find all possible side lengths of such non-trivially inscribed polygons.
+
+
+\section{Cube Cross-sections}
+\label{sec:crosssections}
+
+We start by looking at cross-sections of the cube. The most symmetric cross-sections of the cube provide our first examples of inscribed regular polygons.
+
+The first idea that comes to mind is that we can get a square by a cross-cut parallel to one of the faces.
+
+Another way to cut is perpendicular to the main diagonal. If we cut that way close to one of the vertices, we will get an equilateral triangle. If we continue moving the cutting plane closer to the cube center, the triangle will grow until it reaches three vertices of a cube. By the way, the resulting triangle has side $\sqrt{2}$, and, as we prove later,  is the largest possible triangle that can be inscribed in the cube.
+
+When we continue moving the plane, the resulting cross-section is a hexagon with a 3-fold symmetry, or, in other words, an equilateral triangle with the vertices chopped off. When we reach the center of the cube, we get a regular hexagon with side length $\frac{\sqrt2}{2}$. Figure~\ref{fig:Cross-sectionsdiagonal} shows three representative cross-sections described above.
+
+\begin{figure}[ht!]
+    \centering
+\tdplotsetmaincoords{65}{110}
+\begin{tikzpicture}[tdplot_main_coords, line join=round, scale=2]
+%----------------- cube vertices --------------------------------------
+\coordinate (O)   at (0,0,0);
+\coordinate (X)   at (1,0,0);
+\coordinate (Y)   at (0,1,0);
+\coordinate (Z)   at (0,0,1);
+\coordinate (XY)  at (1,1,0);
+\coordinate (XZ)  at (1,0,1);
+\coordinate (YZ)  at (0,1,1);
+\coordinate (XYZ) at (1,1,1);
+%----------------- triangle: x+y+z = 2.5 ------------------------------
+\coordinate (T1) at (1,1,0.5);
+\coordinate (T2) at (1,0.5,1);
+\coordinate (T3) at (0.5,1,1);
+\fill[gray!40, opacity=.5] (T1)--(T2)--(T3)--cycle;
+\draw[black, thick] (T1)--(T2)--(T3)--cycle;
+%----------------- visible cube edges ---------------------------------
+\draw[black, thick] (X)--(XY)--(Y);
+\draw[black, thick] (Z)--(YZ)--(Y);
+\draw[black, thick] (X)--(XZ)--(XYZ)--(XY);
+\draw[black, thick] (Z)--(XZ);
+\draw[black, thick] (YZ)--(XYZ);
+%----------------- hidden edges and main diagonal ---------------------
+\draw[gray!70, dashed, thick] (O)--(Y);
+\draw[gray!70, dashed, thick] (O)--(X);
+\draw[gray!70, dashed, thick] (O)--(Z);
+\draw[gray!70, dashed] (O)--(XYZ);
+\end{tikzpicture}
+\qquad
+\tdplotsetmaincoords{65}{110}
+\begin{tikzpicture}[tdplot_main_coords, line join=round, scale=2]
+%----------------- cube vertices --------------------------------------
+\coordinate (O)   at (0,0,0);
+\coordinate (X)   at (1,0,0);
+\coordinate (Y)   at (0,1,0);
+\coordinate (Z)   at (0,0,1);
+\coordinate (XY)  at (1,1,0);
+\coordinate (XZ)  at (1,0,1);
+\coordinate (YZ)  at (0,1,1);
+\coordinate (XYZ) at (1,1,1);
+%----------------- non-regular hexagon: x+y+z = 1.75 -----------------
+\coordinate (H1) at (1,0,0.75);
+\coordinate (H2) at (1,0.75,0);
+\coordinate (H3) at (0.75,1,0);
+\coordinate (H4) at (0,1,0.75);
+\coordinate (H5) at (0,0.75,1);
+\coordinate (H6) at (0.75,0,1);
+\fill[gray!40, opacity=.5] (H1)--(H2)--(H3)--(H4)--(H5)--(H6)--cycle;
+\draw[black, thick] (H1)--(H2)--(H3)--(H4)--(H5)--(H6)--cycle;
+%----------------- visible cube edges ---------------------------------
+\draw[black, thick] (X)--(XY)--(Y);
+\draw[black, thick] (Z)--(YZ)--(Y);
+\draw[black, thick] (X)--(XZ)--(XYZ)--(XY);
+\draw[black, thick] (Z)--(XZ);
+\draw[black, thick] (YZ)--(XYZ);
+%----------------- hidden edges and main diagonal ---------------------
+\draw[gray!70, dashed, thick] (O)--(Y);
+\draw[gray!70, dashed, thick] (O)--(X);
+\draw[gray!70, dashed, thick] (O)--(Z);
+\draw[gray!70, dashed] (O)--(XYZ);
+\end{tikzpicture}
+\qquad
+\tdplotsetmaincoords{65}{110}
+\begin{tikzpicture}[tdplot_main_coords, line join=round, scale=2]
+%----------------- cube vertices --------------------------------------
+\coordinate (O)   at (0,0,0);
+\coordinate (X)   at (1,0,0);
+\coordinate (Y)   at (0,1,0);
+\coordinate (Z)   at (0,0,1);
+\coordinate (XY)  at (1,1,0);
+\coordinate (XZ)  at (1,0,1);
+\coordinate (YZ)  at (0,1,1);
+\coordinate (XYZ) at (1,1,1);
+%----------------- regular hexagon: x+y+z = 1.5 -----------------
+\coordinate (H1) at (1,0,0.5);
+\coordinate (H2) at (1,0.5,0);
+\coordinate (H3) at (0.5,1,0);
+\coordinate (H4) at (0,1,0.5);
+\coordinate (H5) at (0,0.5,1);
+\coordinate (H6) at (0.5,0,1);
+\fill[gray!40, opacity=.5] (H1)--(H2)--(H3)--(H4)--(H5)--(H6)--cycle;
+\draw[black, thick] (H1)--(H2)--(H3)--(H4)--(H5)--(H6)--cycle;
+%----------------- visible cube edges ---------------------------------
+\draw[black, thick] (X)--(XY)--(Y);
+\draw[black, thick] (Z)--(YZ)--(Y);
+\draw[black, thick] (X)--(XZ)--(XYZ)--(XY);
+\draw[black, thick] (Z)--(XZ);
+\draw[black, thick] (YZ)--(XYZ);
+%----------------- hidden edges and main diagonal ---------------------
+\draw[gray!70, dashed, thick] (O)--(Y);
+\draw[gray!70, dashed, thick] (O)--(X);
+\draw[gray!70, dashed, thick] (O)--(Z);
+\draw[gray!70, dashed] (O)--(XYZ);
+\end{tikzpicture}
+    \caption{Cross-sections perpendicular to the main diagonal.}
+    \label{fig:Cross-sectionsdiagonal}
+\end{figure}
+
+We see that a regular triangle, a square, and a hexagon can be cross-sections of a cube. Let us present a proof that other regular polygons are not possible. A side of our polygon has to belong to one face of a cube. The cube has $6$ faces; thus, the polygon cannot have more than $6$ sides. Hence, we need to show that a regular pentagon cannot be a cross-section. Indeed, at least one pair of the pentagon's sides should be from opposite faces. It follows that those sides are parallel. The fact that a regular pentagon does not have parallel sides concludes the proof.
+
+The classification by polygon type also appears in \cite[Problem~38 and its solution, pp.~28, 48--49]{BorovikGardiner2019}. We record the corresponding side lengths in the proposition below.
+
+\begin{proposition}
+    The regular polygons that can be cross-sections of the unit cube are 
+    \begin{itemize}
+        \item Triangles with side length $s$, where $s$ is in the range $0 <s \le \sqrt{2}$;
+        \item Squares with side length $1$;
+        \item Hexagons with side length $\frac{\sqrt2}{2}$.
+    \end{itemize}
+\end{proposition}
+
+The equilateral triangle with side length $\sqrt{2}$ is a face of one of the two regular tetrahedra formed by alternate vertices of the cube. We now show that no larger equilateral triangle can be inscribed.
+
+\begin{theorem}
+\label{thm:triangle}
+If an equilateral triangle is inscribed in a unit cube, then its side length is not greater than $\sqrt2$.
+\end{theorem}
+
+\begin{proof}
+Let $K$ be the area of such a triangle, and let
+\[
+K_{xy},\qquad K_{yz},\qquad K_{zx}
+\]
+be the areas of its orthogonal projections onto the three coordinate planes. Each projected triangle lies in a unit square, so
+\[
+K_{xy},K_{yz},K_{zx}\leq\frac12.
+\]
+
+If $\boldsymbol n=(n_x,n_y,n_z)$ is a unit normal vector to the plane of the triangle, then
+\[
+K_{yz}=K|n_x|,\qquad
+K_{zx}=K|n_y|,\qquad
+K_{xy}=K|n_z|.
+\]
+Consequently,
+\[
+K^2
+=
+K_{xy}^2+K_{yz}^2+K_{zx}^2
+\leq
+3\left(\frac12\right)^2
+=
+\frac34.
+\]
+Thus, $K\leq\frac{\sqrt3}{2}$, implying that $s\leq\sqrt2$.
+\end{proof}
+
+
+
+\section{Doubling}
+\label{sec:doubling}
+If a regular $n$-gon is a cross-section of the cube, we may inscribe a regular $2n$-gon in it so that every other edge of the $2n$-gon lies on a side of the original $n$-gon. Thus, all the vertices of the $2n$-gon lie on the surface of the cube. We call this the \textit{doubling procedure}.
+
+If the original $n$-gon has side length $a$, then its apothem is $\frac{a}{2\tan(\pi/n)}$. The doubled $2n$-gon has the same apothem, so its side length is $a\frac{\tan(\pi/(2n))}{\tan(\pi/n)}$. Figure~\ref{fig:hexdoubling} shows $12$ points on a regular hexagon that form a regular $12$-gon.
+
+\begin{figure}[ht!]
+    \centering
+\begin{tikzpicture}[scale=2]
+  % six vertices at 60° increments, then close the path
+  \draw[thick] (60:1) -- (0:1) -- (-60:1) -- (-120:1) -- (180:1) -- (120:1) -- cycle;
+  \def\r{0.8966} % radius of the circumscribed circle
+  % loop through 0°, 30°, …, 330° and place a small filled circle
+  \foreach \ang in {15,45,...,345} {
+    \fill (\ang:\r) circle (1.5pt);   % change 1.5pt to adjust dot size
+  }
+\end{tikzpicture}
+    \caption{Doubling a hexagon}
+    \label{fig:hexdoubling}
+\end{figure}
+
+Using cross-sections that are equilateral triangles, squares, and hexagons, we get the following result.
+
+\begin{proposition}
+\label{prop:crosssections}
+    The doubling procedure applied to regular cross-sections of the unit cube produces
+\begin{itemize}
+    \item regular hexagons with side length $s$, where 
+    \[
+    0<s\leq\frac{\sqrt2}{3} \approx 0.471;
+    \]
+    \item regular octagons with side length
+    \[
+    s = \sqrt2-1 \approx 0.414;
+    \]
+    \item regular dodecagons with side length
+    \[
+    s = \frac{2\sqrt6-3\sqrt2}{2} \approx 0.328.
+    \]
+\end{itemize}
+\end{proposition}
+
+Now we use the understanding of our doubling procedure to prove that dodecagons inscribed in a unit cube have only one possibility for a side length.
+
+\begin{proposition}
+A regular dodecagon nontrivially inscribed in a unit cube has side
+length
+\[
+\frac{2\sqrt6-3\sqrt2}{2} \approx 0.328.
+\]
+\end{proposition}
+
+\begin{proof}
+    From the pigeonhole principle, the inscribed dodecagon has to have two vertices on each face of the cube, i.e., one edge per face. That means the cross-section has to be a hexagon. The resulting $6$ edges of the regular $12$-gon are pairwise vertex-disjoint, so they alternate around the polygon.
+
+    When the lines of the alternating edges are extended to their intersections, we get a regular hexagon, which must be the cross-section in which the dodecagon is inscribed. The calculations follow from the trigonometry of the unique hexagonal cross-section on the cube.
+\end{proof}
+
+
+
+
+\section{Odd Number of Sides}
+\label{sec:oddnumberofsides}
+
+Here we have a very useful observation related to odd-sided polygons.
+
+\begin{lemma}
+\label{lem:odd}
+If an odd-sided regular $(2k+1)$-gon is inscribed in a cube, the total number of its vertices on a pair of opposite cube faces is at most $3$.
+
+If the total is $3$, the vertices can be numbered so that $V_i,V_{i+1}$ lie on one face and $V_{i+k+1}$ lies on the opposite face.
+\end{lemma}
+
+\begin{proof}
+A cube face contains at most two polygon vertices. If it contains two, they are consecutive, and the face contains the polygon edge joining them. If a pair of opposite faces contained four vertices, each face would contain an edge. Since the two face planes are parallel, these two polygon edges would be parallel too, while a regular polygon with an odd number of sides has no parallel edges, leading to a contradiction.
+
+Now suppose the two opposite faces contain three vertices altogether. One of the faces contains two consecutive vertices, say $V_i$ and $V_{i+1}$, while the other contains one vertex. The intersections of the polygon plane with the two cube faces are parallel supporting lines.
+
+In a regular $(2k+1)$-gon, the supporting line parallel to the edge $V_iV_{i+1}$ on the opposite side passes through $V_{i+k+1}$. Indeed, the direction from the center to $V_{i+k+1}$ is opposite to the direction from the center to the midpoint of $V_iV_{i+1}$. Hence, the third vertex is $V_{i+k+1}$.
+\end{proof}
+
+The following is known~\cite{AMM12195}, but the argument is simple and elegant, so we add it.
+
+\begin{corollary}
+    The undecagon cannot be inscribed in a cube.
+\end{corollary}
+
+\begin{proof}
+    Suppose an inscribed undecagon exists. The cube has three pairs of opposite faces. By the Pigeonhole Principle, at least one pair has at least $4$ points on the two opposite faces. By Lemma~\ref{lem:odd} above, this is impossible.
+\end{proof}
+
+The second part of Lemma~\ref{lem:odd} is useful for larger polygons with an odd number of sides, as it limits how the vertices are distributed among the three pairs of opposite cube faces.
+
+We start with the nonagon, as this case is more rigid and, thus, simpler. We see that its vertices must be grouped with respect to pairs of opposite faces as $(3,3,3)$.
+
+\begin{lemma}
+\label{lem:nonagon-face-pattern}
+If an inscribed nonagon exists, it has to use all six cube faces. The distribution of vertices between consecutive faces in the cross-section has to be $(2,1,2,1,2,1)$.
+\end{lemma}
+
+\begin{proof}
+From Lemma~\ref{lem:odd}, we know that each pair of opposite faces contains three vertices, distributed as an edge on one face and a single vertex on the other. Moreover, if one face contains the edge $V_iV_{i+1}$, then the parallel supporting line on the opposite side of the nonagon passes through $V_{i+5}$.
+
+The nine vertices must be partitioned into three such triples. After setting $i=0$, the only possible completion is
+\[
+\{V_0,V_1,V_5\},\qquad
+\{V_3,V_4,V_8\},\qquad
+\{V_6,V_7,V_2\},
+\]
+proving the lemma.
+\end{proof}
+
+Figure~\ref{fig:nonagon-face-pattern} shows an example of the distribution of vertices of a nonagon according to the lemma above.
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round,scale=1.55]
+  \def\RR{1.00}
+  \def\LL{5.0}
+  \coordinate (C) at (0,0);
+  % Regular nonagon, oriented with a vertical axis of symmetry
+  \foreach \i in {1,...,9} {
+    \pgfmathsetmacro{\ang}{110-40*(\i-1)}
+    \coordinate (A\i) at (\ang:\RR);
+  }
+  % Three sides of the nonagon, extended
+  \path[overlay,name path=N1]
+    ($(A1)!-\LL!(A2)$)--($(A1)!\LL!(A2)$);
+  \path[overlay,name path=N3]
+    ($(A4)!-\LL!(A5)$)--($(A4)!\LL!(A5)$);
+  \path[overlay,name path=N5]
+    ($(A7)!-\LL!(A8)$)--($(A7)!\LL!(A8)$);
+  % Supporting lines through the three opposite vertices
+  \coordinate (T3) at ($(A3)!1!90:(C)$);
+  \coordinate (T6) at ($(A6)!1!90:(C)$);
+  \coordinate (T9) at ($(A9)!1!90:(C)$);
+  \path[overlay,name path=N2]
+    ($(A3)!-\LL!(T3)$)--($(A3)!\LL!(T3)$);
+  \path[overlay,name path=N4]
+    ($(A6)!-\LL!(T6)$)--($(A6)!\LL!(T6)$);
+  \path[overlay,name path=N6]
+    ($(A9)!-\LL!(T9)$)--($(A9)!\LL!(T9)$);
+  % Vertices of the hexagonal cross-section
+  \path[name intersections={of=N1 and N2,by=H1}];
+  \path[name intersections={of=N2 and N3,by=H2}];
+  \path[name intersections={of=N3 and N4,by=H3}];
+  \path[name intersections={of=N4 and N5,by=H4}];
+  \path[name intersections={of=N5 and N6,by=H5}];
+  \path[name intersections={of=N6 and N1,by=H6}];
+  % Cross-section
+  \fill[blue!35,fill opacity=.34]
+    (H1)--(H2)--(H3)--(H4)--(H5)--(H6)--cycle;
+  % Nonagon
+  \fill[black!16,fill opacity=.60]
+    (A1)--(A2)--(A3)--(A4)--(A5)--(A6)--(A7)--(A8)--(A9)--cycle;
+  \draw[blue!70!black,line width=.85pt]
+    (H1)--(H2)--(H3)--(H4)--(H5)--(H6)--cycle;
+  \draw[black,line width=1.05pt]
+    (A1)--(A2)--(A3)--(A4)--(A5)--(A6)--(A7)--(A8)--(A9)--cycle;
+  \foreach \i in {1,...,9}
+    \fill[black] (A\i) circle (.42pt);
+\end{tikzpicture}
+\caption{The distribution of the vertices of a nonagon in a cross-section.}
+\label{fig:nonagon-face-pattern}
+\end{figure}
+
+We now move to the heptagon. Assign each heptagon vertex to exactly one cube face containing it. By Lemma~\ref{lem:odd}, each pair of opposite faces receives at most three assigned vertices. Thus, the numbers assigned to the three pairs of opposite faces are, up to order, $(3,3,1)$ or $(3,2,2)$.
+
+\begin{lemma}
+\label{lem:heptagon-face-pattern}
+Suppose a regular heptagon is inscribed in a cube, and assign each vertex to exactly one cube face containing it. List, in cyclic order around the cross-section, the faces receiving assigned vertices. Up to cyclic rotation and reversal, the corresponding numbers of assigned vertices are one of
+\[
+(1,2,2,2),\qquad
+(1,1,1,2,2),\qquad
+(1,1,1,1,1,2).
+\]
+\end{lemma}
+
+\begin{proof}
+    We already showed in Lemma~\ref{lem:odd} that for a heptagon the seven vertices must be distributed among the three pairs of opposite faces as $(3,3,1)$ or $(3,2,2)$. In particular, it means that we always have a pair of opposite faces that both contain vertices. We can assume, without loss of generality, that we have a triple of vertices belonging to the pair of opposite faces with labels $\{V_0,V_1,V_4\}$.
+
+    We start with the first distribution, which is $(3,3,1)$. Up to a reflection, the only triple disjoint from the one we already have is $\{V_2,V_3,V_6\}$. The remaining vertex is $V_5$. In total, exactly five faces receive assigned vertices, with distribution $(1,1,1,2,2)$.
+
+    Now consider $(3,2,2)$. After removing the assigned triple $\{V_0,V_1,V_4\}$, the remaining vertices are $V_2$, $V_3$, $V_5$, and $V_6$.
+
+If both pairs lie two at a time on single faces, they must be
+\[
+\{V_2,V_3\}
+\qquad\text{and}\qquad
+\{V_5,V_6\},
+\]
+giving the pattern with four faces containing assigned heptagonal vertices and distribution $(1,2,2,2)$.
+
+If both pairs lie on pairs of opposite faces, their vertices must be separated by three steps around the heptagon. This is so because if we assume otherwise, we would have $\{V_2,V_6\}$ and $\{V_3,V_5\}$, which is impossible since it would imply that two parallel faces clamp the 7-gon on near-neighboring vertices. The only possibility is
+\[
+\{V_2,V_5\}
+\qquad\text{and}\qquad
+\{V_3,V_6\},
+\]
+giving the six-face pattern for vertices assigned to faces with distribution $(1,1,1,1,1,2)$.
+
+A mixed choice is impossible: choosing the edge $V_2V_3$ leaves $V_5,V_6$, which are consecutive and therefore cannot be the two single vertices on a pair of opposite faces. The same argument applies after reflection.
+\end{proof}
+
+These patterns count only the faces with assigned heptagon vertices. A face containing no heptagon vertex might nevertheless contribute a side to the complete cross-section. Thus, identifying the complete cross-section requires an additional geometric check, which is carried out in Appendix~\ref{app:heptagons}. Figure~\ref{fig:three-heptagon-cross-sections} shows examples of possible distributions of vertices of a heptagon among sides of a cross-section according to the lemma above.
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round]
+% Each colored cross-section is scaled to the same
+% displayed vertical height: 3.6 cm.
+% -----------------------------------------------------------
+% Four-face class: quadrilateral cross-section
+% -----------------------------------------------------------
+\begin{scope}[xshift=-4.8cm]
+\begin{scope}[scale=3.504975]
+  % Complete cross-section, viewed in its own plane
+  \coordinate (S1) at ( 0.61043046,-0.51355577);
+  \coordinate (S2) at ( 0.37599895, 0.51355577);
+  \coordinate (S3) at (-0.37599895, 0.51355577);
+  \coordinate (S4) at (-0.61043046,-0.51355577);
+  % Regular heptagon
+  \coordinate (P0) at (-0.23443151,-0.51355577);
+  \coordinate (P1) at ( 0.23443151,-0.51355577);
+  \coordinate (P2) at ( 0.52676282,-0.14698390);
+  \coordinate (P3) at ( 0.42243098, 0.31012374);
+  \coordinate (P4) at ( 0.00000000, 0.51355577);
+  \coordinate (P5) at (-0.42243098, 0.31012374);
+  \coordinate (P6) at (-0.52676282,-0.14698390);
+  \fill[blue!35,fill opacity=.34]
+    (S1)--(S2)--(S3)--(S4)--cycle;
+  \fill[black!16,fill opacity=.60]
+    (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+  \draw[blue!70!black,line width=.85pt]
+    (S1)--(S2)--(S3)--(S4)--cycle;
+  \draw[black,line width=1.05pt]
+    (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+  \foreach \P in {P0,P1,P2,P3,P4,P5,P6}
+    \fill[black] (\P) circle (.42pt);
+\end{scope}
+\node[font=\small] at (0,-2.15) {four faces};
+\end{scope}
+% -----------------------------------------------------------
+% Five-face class: pentagonal cross-section,
+% rotated 180 degrees
+% -----------------------------------------------------------
+\begin{scope}
+\begin{scope}[scale=2.531413,rotate=180]
+  % Complete cross-section, viewed in its own plane
+  \coordinate (S1) at ( 0.00000000,-0.71106524);
+  \coordinate (S2) at (-0.70710678, 0.17561861);
+  \coordinate (S3) at (-0.28010234, 0.71106524);
+  \coordinate (S4) at ( 0.28010234, 0.71106524);
+  \coordinate (S5) at ( 0.70710678, 0.17561861);
+  % Regular heptagon
+  \coordinate (P0) at ( 0.56705561, 0.00000000);
+  \coordinate (P1) at ( 0.25236349,-0.39461144);
+  \coordinate (P2) at (-0.25236349,-0.39461144);
+  \coordinate (P3) at (-0.56705561, 0.00000000);
+  \coordinate (P4) at (-0.45474329, 0.49207242);
+  \coordinate (P5) at ( 0.00000000, 0.71106524);
+  \coordinate (P6) at ( 0.45474329, 0.49207242);
+  \fill[red!38,fill opacity=.34]
+    (S1)--(S2)--(S3)--(S4)--(S5)--cycle;
+  \fill[black!16,fill opacity=.60]
+    (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+  \draw[red!72!black,line width=.85pt]
+    (S1)--(S2)--(S3)--(S4)--(S5)--cycle;
+  \draw[black,line width=1.05pt]
+    (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+  \foreach \P in {P0,P1,P2,P3,P4,P5,P6}
+    \fill[black] (\P) circle (.42pt);
+\end{scope}
+% Outside the rotated scope, so the caption remains upright
+\node[font=\small] at (0,-2.15) {five faces};
+\end{scope}
+% -----------------------------------------------------------
+% Six-face class: hexagonal cross-section
+% -----------------------------------------------------------
+\begin{scope}[xshift=4.8cm]
+\begin{scope}[scale=2.985519]
+  % Complete cross-section, viewed in its own plane
+  \coordinate (S1) at ( 0.37793969,-0.60291018);
+  \coordinate (S2) at ( 0.70710678,-0.01383626);
+  \coordinate (S3) at ( 0.36247663, 0.60291018);
+  \coordinate (S4) at (-0.36247663, 0.60291018);
+  \coordinate (S5) at (-0.70710678,-0.01383626);
+  \coordinate (S6) at (-0.37793969,-0.60291018);
+  % Regular heptagon
+  \coordinate (P0) at (-0.27522063,-0.60291018);
+  \coordinate (P1) at ( 0.27522063,-0.60291018);
+  \coordinate (P2) at ( 0.61841515,-0.17255787);
+  \coordinate (P3) at ( 0.49593044, 0.36408267);
+  \coordinate (P4) at ( 0.00000000, 0.60291018);
+  \coordinate (P5) at (-0.49593044, 0.36408267);
+  \coordinate (P6) at (-0.61841515,-0.17255787);
+  \fill[orange!55,fill opacity=.34]
+    (S1)--(S2)--(S3)--(S4)--(S5)--(S6)--cycle;
+  \fill[black!16,fill opacity=.60]
+    (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+  \draw[orange!78!black,line width=.85pt]
+    (S1)--(S2)--(S3)--(S4)--(S5)--(S6)--cycle;
+  \draw[black,line width=1.05pt]
+    (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+  \foreach \P in {P0,P1,P2,P3,P4,P5,P6}
+    \fill[black] (\P) circle (.42pt);
+\end{scope}
+\node[font=\small] at (0,-2.15) {six faces};
+\end{scope}
+\end{tikzpicture}
+\caption{The distribution of vertices of a heptagon in different cross-sections.}
+\label{fig:three-heptagon-cross-sections}
+\end{figure}
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round]
+% Each colored cross-section is scaled to the same
+% displayed vertical height: 3.6 cm.
+
+% Overall heading
+\node[font=\small] at (0,3.0) {Distribution of Vertices on Edges:};
+
+% -----------------------------------------------------------
+% Four-face class: quadrilateral cross-section
+% -----------------------------------------------------------
+\begin{scope}[xshift=-4.8cm]
+\begin{scope}[scale=3.504975]
+  % Complete cross-section, viewed in its own plane
+  \coordinate (S1) at ( 0.61043046,-0.51355577);
+  \coordinate (S2) at ( 0.37599895, 0.51355577);
+  \coordinate (S3) at (-0.37599895, 0.51355577);
+  \coordinate (S4) at (-0.61043046,-0.51355577);
+  % Regular heptagon
+  \coordinate (P0) at (-0.23443151,-0.51355577);
+  \coordinate (P1) at ( 0.23443151,-0.51355577);
+  \coordinate (P2) at ( 0.52676282,-0.14698390);
+  \coordinate (P3) at ( 0.42243098, 0.31012374);
+  \coordinate (P4) at ( 0.00000000, 0.51355577);
+  \coordinate (P5) at (-0.42243098, 0.31012374);
+  \coordinate (P6) at (-0.52676282,-0.14698390);
+
+  \fill[blue!35,fill opacity=.34]
+    (S1)--(S2)--(S3)--(S4)--cycle;
+  \fill[black!16,fill opacity=.60]
+    (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+  \draw[blue!70!black,line width=.85pt]
+    (S1)--(S2)--(S3)--(S4)--cycle;
+  \draw[black,line width=1.05pt]
+    (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+  \foreach \P in {P0,P1,P2,P3,P4,P5,P6}
+    \fill[black] (\P) circle (.42pt);
+\end{scope}
+\node[font=\small] at (0,2.2) {1222};
+\node[font=\small] at (0,-2.15) {four faces};
+\end{scope}
+
+% -----------------------------------------------------------
+% Five-face class: pentagonal cross-section,
+% rotated 180 degrees
+% -----------------------------------------------------------
+\begin{scope}
+\begin{scope}[scale=2.531413,rotate=180]
+  % Complete cross-section, viewed in its own plane
+  \coordinate (S1) at ( 0.00000000,-0.71106524);
+  \coordinate (S2) at (-0.70710678, 0.17561861);
+  \coordinate (S3) at (-0.28010234, 0.71106524);
+  \coordinate (S4) at ( 0.28010234, 0.71106524);
+  \coordinate (S5) at ( 0.70710678, 0.17561861);
+  % Regular heptagon
+  \coordinate (P0) at ( 0.56705561, 0.00000000);
+  \coordinate (P1) at ( 0.25236349,-0.39461144);
+  \coordinate (P2) at (-0.25236349,-0.39461144);
+  \coordinate (P3) at (-0.56705561, 0.00000000);
+  \coordinate (P4) at (-0.45474329, 0.49207242);
+  \coordinate (P5) at ( 0.00000000, 0.71106524);
+  \coordinate (P6) at ( 0.45474329, 0.49207242);
+
+  \fill[red!38,fill opacity=.34]
+    (S1)--(S2)--(S3)--(S4)--(S5)--cycle;
+  \fill[black!16,fill opacity=.60]
+    (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+  \draw[red!72!black,line width=.85pt]
+    (S1)--(S2)--(S3)--(S4)--(S5)--cycle;
+  \draw[black,line width=1.05pt]
+    (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+  \foreach \P in {P0,P1,P2,P3,P4,P5,P6}
+    \fill[black] (\P) circle (.42pt);
+\end{scope}
+% Labels remain upright, outside the rotated scope
+\node[font=\small] at (0,2.2) {11122};
+\node[font=\small] at (0,-2.15) {five faces};
+\end{scope}
+
+% -----------------------------------------------------------
+% Six-face class: hexagonal cross-section
+% -----------------------------------------------------------
+\begin{scope}[xshift=4.8cm]
+\begin{scope}[scale=2.985519]
+  % Complete cross-section, viewed in its own plane
+  \coordinate (S1) at ( 0.37793969,-0.60291018);
+  \coordinate (S2) at ( 0.70710678,-0.01383626);
+  \coordinate (S3) at ( 0.36247663, 0.60291018);
+  \coordinate (S4) at (-0.36247663, 0.60291018);
+  \coordinate (S5) at (-0.70710678,-0.01383626);
+  \coordinate (S6) at (-0.37793969,-0.60291018);
+  % Regular heptagon
+  \coordinate (P0) at (-0.27522063,-0.60291018);
+  \coordinate (P1) at ( 0.27522063,-0.60291018);
+  \coordinate (P2) at ( 0.61841515,-0.17255787);
+  \coordinate (P3) at ( 0.49593044, 0.36408267);
+  \coordinate (P4) at ( 0.00000000, 0.60291018);
+  \coordinate (P5) at (-0.49593044, 0.36408267);
+  \coordinate (P6) at (-0.61841515,-0.17255787);
+
+  \fill[orange!55,fill opacity=.34]
+    (S1)--(S2)--(S3)--(S4)--(S5)--(S6)--cycle;
+  \fill[black!16,fill opacity=.60]
+    (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+  \draw[orange!78!black,line width=.85pt]
+    (S1)--(S2)--(S3)--(S4)--(S5)--(S6)--cycle;
+  \draw[black,line width=1.05pt]
+    (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+  \foreach \P in {P0,P1,P2,P3,P4,P5,P6}
+    \fill[black] (\P) circle (.42pt);
+\end{scope}
+\node[font=\small] at (0,2.2) {111112};
+\node[font=\small] at (0,-2.15) {six faces};
+\end{scope}
+
+\end{tikzpicture}
+\caption{The distribution of vertices of a heptagon in different cross-sections.}
+\label{fig:three-heptagon-cross-sections}
+\end{figure}
+
+
+\section{Inscribing Polygons in a Triangle}
+\label{sec:triangle-inscription}
+
+When can we get a small $n$-gon inscribed in a cube? A useful starting point is a small triangular cross-section near a corner. Each side of a triangle can't have more than two vertices, so we can only hope to find small squares, pentagons, and hexagons.
+
+The three constructions that we need are shown in Figure~\ref{fig:polygons-in-triangles}.
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round]
+%------------------------------------------------------------
+% Left: square inscribed in an isosceles triangle
+%------------------------------------------------------------
+\begin{scope}[xshift=-4.2cm,scale=.85]
+  \coordinate (SA) at (-1,0);
+  \coordinate (SB) at ( 1,0);
+  \coordinate (SC) at ( 0,3);
+  \coordinate (Q1) at (-3/5,0);
+  \coordinate (Q2) at ( 3/5,0);
+  \coordinate (Q3) at ( 3/5,6/5);
+  \coordinate (Q4) at (-3/5,6/5);
+  \fill[gray!30,fill opacity=.60]
+    (Q1)--(Q2)--(Q3)--(Q4)--cycle;
+  \draw[line width=.9pt]
+    (SA)--(SB)--(SC)--cycle;
+  \draw[line width=.9pt]
+    (Q1)--(Q2)--(Q3)--(Q4)--cycle;
+  \foreach \P in {SA,SB,SC,Q1,Q2,Q3,Q4}
+    \fill (\P) circle (1.7pt);
+\end{scope}
+%------------------------------------------------------------
+% Middle: pentagon inscribed in a 36-degree isosceles triangle
+%------------------------------------------------------------
+\begin{scope}[scale=.85]
+  \pgfmathsetmacro{\RR}{6/(5+sqrt(5))}
+  \pgfmathsetmacro{\bb}{3*tan(18)}
+  \coordinate (PA) at (-\bb,0);
+  \coordinate (PB) at ( \bb,0);
+  \coordinate (PC) at (0,3);
+  \foreach \i in {0,...,4} {
+    \pgfmathsetmacro{\ang}{-90+72*\i}
+    \coordinate (P\i) at
+      ({\RR*cos(\ang)},{\RR+\RR*sin(\ang)});
+  }
+  \fill[gray!30,fill opacity=.60]
+    (P0)--(P1)--(P2)--(P3)--(P4)--cycle;
+  \draw[line width=.9pt]
+    (PA)--(PB)--(PC)--cycle;
+  \draw[line width=.9pt]
+    (P0)--(P1)--(P2)--(P3)--(P4)--cycle;
+  \foreach \P in {PA,PB,PC,P0,P1,P2,P3,P4}
+    \fill (\P) circle (1.7pt);
+\end{scope}
+%------------------------------------------------------------
+% Right: hexagon inscribed in an equilateral triangle
+%------------------------------------------------------------
+\begin{scope}[xshift=4.2cm,scale=.85]
+  \pgfmathsetmacro{\bb}{sqrt(3)}
+  \coordinate (HA) at (-\bb,0);
+  \coordinate (HB) at ( \bb,0);
+  \coordinate (HC) at (0,3);
+  \coordinate (H1) at ({-\bb/3},0);
+  \coordinate (H2) at ({ \bb/3},0);
+  \coordinate (H3) at ({2*\bb/3},1);
+  \coordinate (H4) at ({ \bb/3},2);
+  \coordinate (H5) at ({-\bb/3},2);
+  \coordinate (H6) at ({-2*\bb/3},1);
+  \fill[gray!30,fill opacity=.60]
+    (H1)--(H2)--(H3)--(H4)--(H5)--(H6)--cycle;
+  \draw[line width=.9pt]
+    (HA)--(HB)--(HC)--cycle;
+  \draw[line width=.9pt]
+    (H1)--(H2)--(H3)--(H4)--(H5)--(H6)--cycle;
+  \foreach \P in {HA,HB,HC,H1,H2,H3,H4,H5,H6}
+    \fill (\P) circle (1.7pt);
+\end{scope}
+\end{tikzpicture}
+\caption{A square, a pentagon, and a hexagon inscribed in isosceles triangles.}
+\label{fig:polygons-in-triangles}
+\end{figure}
+
+The square can, of course, be inscribed in many isosceles triangles. Here we chose the acute triangle with height one and a half times its base because it agrees with the triangular cross-sections in the square construction later in the paper. The apex angle is $\arccos\frac45 \approx36.87^\circ$.
+
+For the pentagon, two nonadjacent sides lie on the equal sides of a $36^\circ$--$72^\circ$--$72^\circ$ triangle, while the remaining vertex lies on its base. For the hexagon, every other side lies on a side of an equilateral triangle; this is exactly the doubling procedure.
+
+Small acute isosceles triangles are easy to find as cross-sections of the cube near a corner. Moving the cutting plane parallel to itself produces homothetic triangles. We start at vertex $V$ and apply homotheties centered at $V$ to our cross-section. This way, for each cross-section we get a family of inscribed polygons whose side lengths can be arbitrarily small and increase until the polygon meets an obstruction.
+
+First, we describe the \textit{parallel square family}. Figure~\ref{fig:square-family-representative-sections} shows three representative members of the square family. In this and the following pictures, the colored polygon is the complete cross-section of the cube, while the black polygon is the inscribed regular $n$-gon we are discussing. The three cross-sections are, respectively, a triangle, a quadrilateral, and a hexagon. The largest square passes through the center of the cube and has side length
+\[
+s=\frac{3\sqrt2}{4} \approx 1.061,%1.06066.
+\]
+as calculated in Appendix~\ref{app:parallel-square}.
+\begin{figure}[ht!]
+\centering
+\begingroup
+\tdplotsetmaincoords{68}{122}
+\begin{tikzpicture}[line cap=round,line join=round]
+% Reusable unit cube
+\newcommand{\squarefamilycube}{%
+  \coordinate (O)   at (0,0,0);
+  \coordinate (X)   at (1,0,0);
+  \coordinate (Y)   at (0,1,0);
+  \coordinate (Z)   at (0,0,1);
+  \coordinate (XY)  at (1,1,0);
+  \coordinate (XZ)  at (1,0,1);
+  \coordinate (YZ)  at (0,1,1);
+  \coordinate (XYZ) at (1,1,1);
+}
+\newcommand{\drawsquarefamilycube}{%
+  \draw[gray!72,line width=.45pt]
+    (O)--(X)--(XY)--(Y)--cycle
+    (Z)--(XZ)--(XYZ)--(YZ)--cycle
+    (O)--(Z)
+    (X)--(XZ)
+    (Y)--(YZ)
+    (XY)--(XYZ);
+}
+% -----------------------------------------------------------
+% Left: t=1/4, triangular cross-section
+% -----------------------------------------------------------
+\begin{scope}[xshift=-4.6cm]
+\begin{scope}[tdplot_main_coords,scale=2.55]
+  \squarefamilycube
+  % Complete cross-section of 2x+y-2z=-11/8
+  \coordinate (S1) at (0,5/8,1);
+  \coordinate (S2) at (5/16,0,1);
+  \coordinate (S3) at (0,0,11/16);
+  % Homothetic square, t=1/4
+  \coordinate (Q1) at (1/16,0,3/4);
+  \coordinate (Q2) at (0,1/4,13/16);
+  \coordinate (Q3) at (3/16,1/4,1);
+  \coordinate (Q4) at (1/4,0,15/16);
+  \fill[blue!28,fill opacity=.50]
+    (S1)--(S2)--(S3)--cycle;
+  \drawsquarefamilycube
+  \draw[blue!72!black,line width=.85pt]
+    (S1)--(S2)--(S3)--cycle;
+  \draw[black,line width=1.05pt]
+    (Q1)--(Q2)--(Q3)--(Q4)--cycle;
+  \foreach \P in {Q1,Q2,Q3,Q4}
+    \fill[black] (\P) circle (.40pt);
+\end{scope}
+\end{scope}
+% -----------------------------------------------------------
+% Middle: t=1/2, quadrilateral cross-section
+% -----------------------------------------------------------
+\begin{scope}
+\begin{scope}[tdplot_main_coords,scale=2.55]
+  \squarefamilycube
+  % Complete cross-section of 2x+y-2z=-3/4
+  \coordinate (S1) at (0,1,7/8);
+  \coordinate (S2) at (1/8,1,1);
+  \coordinate (S3) at (5/8,0,1);
+  \coordinate (S4) at (0,0,3/8);
+  % Homothetic square, t=1/2
+  \coordinate (Q1) at (1/8,0,1/2);
+  \coordinate (Q2) at (0,1/2,5/8);
+  \coordinate (Q3) at (3/8,1/2,1);
+  \coordinate (Q4) at (1/2,0,7/8);
+  \fill[green!32,fill opacity=.50]
+    (S1)--(S2)--(S3)--(S4)--cycle;
+  \drawsquarefamilycube
+  \draw[green!60!black,line width=.85pt]
+    (S1)--(S2)--(S3)--(S4)--cycle;
+  \draw[black,line width=1.05pt]
+    (Q1)--(Q2)--(Q3)--(Q4)--cycle;
+  \foreach \P in {Q1,Q2,Q3,Q4}
+    \fill[black] (\P) circle (.40pt);
+\end{scope}
+\end{scope}
+% -----------------------------------------------------------
+% Right: t=1, hexagonal cross-section and largest square
+% -----------------------------------------------------------
+\begin{scope}[xshift=4.6cm]
+\begin{scope}[tdplot_main_coords,scale=2.55]
+  \squarefamilycube
+  % Complete cross-section of 2x+y-2z=1/2
+  \coordinate (S1) at (3/4,1,1);
+  \coordinate (S2) at (1,1/2,1);
+  \coordinate (S3) at (1,0,3/4);
+  \coordinate (S4) at (1/4,0,0);
+  \coordinate (S5) at (0,1/2,0);
+  \coordinate (S6) at (0,1,1/4);
+  % Largest square, t=1
+  \coordinate (Q1) at (1/4,0,0);
+  \coordinate (Q2) at (0,1,1/4);
+  \coordinate (Q3) at (3/4,1,1);
+  \coordinate (Q4) at (1,0,3/4);
+  \fill[orange!38,fill opacity=.50]
+    (S1)--(S2)--(S3)--(S4)--(S5)--(S6)--cycle;
+  \drawsquarefamilycube
+  \draw[orange!75!black,line width=.85pt]
+    (S1)--(S2)--(S3)--(S4)--(S5)--(S6)--cycle;
+  \draw[black,line width=1.05pt]
+    (Q1)--(Q2)--(Q3)--(Q4)--cycle;
+  \foreach \P in {Q1,Q2,Q3,Q4}
+    \fill[black] (\P) circle (.40pt);
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\endgroup
+\caption{Three cross-sections arising from the square family.}
+\label{fig:square-family-representative-sections}
+\end{figure}
+
+The construction in Figure~\ref{fig:square-family-representative-sections} gives an inscribed square of side $3\sqrt2/4$. The classical square-fitting theorem of Nieuwland, as presented by Jerrard and Wetzel~\cite{JerrardWetzel}, states that no larger square fits in a unit cube. Hence, this value is maximal, implying the following theorem.
+
+\begin{theorem}
+\label{thm:largestsquare}
+The largest possible side length of a square inscribed in a unit cube is $\frac{3\sqrt2}{4} \approx 1.061$.
+\end{theorem}
+
+The fact that this square is the largest possible one is connected to a famous three-hundred-year-old puzzle. Prince Rupert of the Rhine reportedly asked whether one could cut a hole in a cube large enough for another cube of the same size to pass through it. Surprisingly, the answer is yes. Even more surprisingly, a slightly larger cube can pass through. The largest possible side length is
+\[
+\frac{3\sqrt2}{4}\approx1.061.
+\]
+Thus, a cube can have a square ``doorway'' whose side is about six percent longer than one of the cube's own edges.
+
+This is essentially the same square that appears in our construction. Indeed, imagine extending a square inside the cube in both directions perpendicular to its plane. The result is a straight square tunnel, and a cube with a congruent face can slide through it. Thus, the square-fitting version of Prince Rupert's problem asks exactly for the largest square that fits inside a unit cube.
+
+We continue with the \textit{parallel pentagon family}. Figure~\ref{fig:parallel-pentagon-family-sections} shows three representative members. The cross-section close to the starting vertex is a triangle; then it becomes a trapezoid. The largest pentagon in this family lies in a trapezoidal cross-section and has side length
+\[
+s= \sqrt{2\sqrt5-4} \approx 0.687, %0.6871215
+\]
+as calculated in Appendix~\ref{app:parallel-pentagon}.
+
+\begin{figure}[ht!]
+\centering
+\begingroup
+\tdplotsetmaincoords{68}{122}
+\begin{tikzpicture}[line cap=round,line join=round]
+% Reusable unit cube
+\newcommand{\pentagonfamilycube}{%
+  \coordinate (O)   at (0,0,0);
+  \coordinate (X)   at (1,0,0);
+  \coordinate (Y)   at (0,1,0);
+  \coordinate (Z)   at (0,0,1);
+  \coordinate (XY)  at (1,1,0);
+  \coordinate (XZ)  at (1,0,1);
+  \coordinate (YZ)  at (0,1,1);
+  \coordinate (XYZ) at (1,1,1);
+}
+\newcommand{\drawpentagonfamilycube}{%
+  \draw[gray!72,line width=.45pt]
+    (O)--(X)--(XY)--(Y)--cycle
+    (Z)--(XZ)--(XYZ)--(YZ)--cycle
+    (O)--(Z)
+    (X)--(XZ)
+    (Y)--(YZ)
+    (XY)--(XYZ);
+}
+% Exact constants used in all three panels
+\pgfmathsetmacro{\qG}{sqrt(2+sqrt(5))}
+\pgfmathsetmacro{\phiG}{(1+sqrt(5))/2}
+\pgfmathsetmacro{\alphaG}{(3-sqrt(5))/2}
+\pgfmathsetmacro{\betaG}{\phiG/\qG}
+% -----------------------------------------------------------
+% Left: t=1, triangular cross-section
+% -----------------------------------------------------------
+\begin{scope}[xshift=-4.6cm]
+\begin{scope}[tdplot_main_coords,scale=2.55]
+  \pentagonfamilycube
+  % Complete cross-section of x+q(y+z)=1
+  \coordinate (S1) at (1,0,0);
+  \coordinate (S2) at (0,{1/\qG},0);
+  \coordinate (S3) at (0,0,{1/\qG});
+  % Regular pentagon in this section
+  \coordinate (P0) at
+    (0,{1/(2*\qG)},{1/(2*\qG)});
+  \coordinate (P1) at
+    ({\alphaG/2},{\betaG/2},0);
+  \coordinate (P2) at
+    (1/2,{1/(2*\qG)},0);
+  \coordinate (P3) at
+    (1/2,0,{1/(2*\qG)});
+  \coordinate (P4) at
+    ({\alphaG/2},0,{\betaG/2});
+  \fill[blue!28,fill opacity=.50]
+    (S1)--(S2)--(S3)--cycle;
+  \drawpentagonfamilycube
+  \draw[blue!72!black,line width=.85pt]
+    (S1)--(S2)--(S3)--cycle;
+  \draw[black,line width=1.05pt]
+    (P0)--(P1)--(P2)--(P3)--(P4)--cycle;
+  \foreach \P in {P0,P1,P2,P3,P4}
+    \fill[black] (\P) circle (.40pt);
+\end{scope}
+\end{scope}
+% -----------------------------------------------------------
+% Middle: t=3/2, trapezoidal cross-section
+% -----------------------------------------------------------
+\begin{scope}
+\begin{scope}[tdplot_main_coords,scale=2.55]
+  \pentagonfamilycube
+  % Complete cross-section of x+q(y+z)=3/2
+  \coordinate (S1) at
+    (0,{3/(2*\qG)},0);
+  \coordinate (S2) at
+    (1,{1/(2*\qG)},0);
+  \coordinate (S3) at
+    (1,0,{1/(2*\qG)});
+  \coordinate (S4) at
+    (0,0,{3/(2*\qG)});
+  % Regular pentagon in this section
+  \coordinate (P0) at
+    (0,{3/(4*\qG)},{3/(4*\qG)});
+  \coordinate (P1) at
+    ({3*\alphaG/4},{3*\betaG/4},0);
+  \coordinate (P2) at
+    (3/4,{3/(4*\qG)},0);
+  \coordinate (P3) at
+    (3/4,0,{3/(4*\qG)});
+  \coordinate (P4) at
+    ({3*\alphaG/4},0,{3*\betaG/4});
+  \fill[green!32,fill opacity=.50]
+    (S1)--(S2)--(S3)--(S4)--cycle;
+  \drawpentagonfamilycube
+  \draw[green!60!black,line width=.85pt]
+    (S1)--(S2)--(S3)--(S4)--cycle;
+  \draw[black,line width=1.05pt]
+    (P0)--(P1)--(P2)--(P3)--(P4)--cycle;
+  \foreach \P in {P0,P1,P2,P3,P4}
+    \fill[black] (\P) circle (.40pt);
+\end{scope}
+\end{scope}
+% -----------------------------------------------------------
+% Right: t=2, largest pentagon in this family
+% -----------------------------------------------------------
+\begin{scope}[xshift=4.6cm]
+\begin{scope}[tdplot_main_coords,scale=2.55]
+  \pentagonfamilycube
+  % Complete cross-section of x+q(y+z)=2
+  \coordinate (S1) at
+    (0,{2/\qG},0);
+  \coordinate (S2) at
+    (1,{1/\qG},0);
+  \coordinate (S3) at
+    (1,0,{1/\qG});
+  \coordinate (S4) at
+    (0,0,{2/\qG});
+  % Largest regular pentagon in the parallel family
+  \coordinate (P0) at
+    (0,{1/\qG},{1/\qG});
+  \coordinate (P1) at
+    (\alphaG,\betaG,0);
+  \coordinate (P2) at
+    (1,{1/\qG},0);
+  \coordinate (P3) at
+    (1,0,{1/\qG});
+  \coordinate (P4) at
+    (\alphaG,0,\betaG);
+  \fill[orange!38,fill opacity=.50]
+    (S1)--(S2)--(S3)--(S4)--cycle;
+  \drawpentagonfamilycube
+  \draw[orange!75!black,line width=.85pt]
+    (S1)--(S2)--(S3)--(S4)--cycle;
+  \draw[black,line width=1.05pt]
+    (P0)--(P1)--(P2)--(P3)--(P4)--cycle;
+  \foreach \P in {P0,P1,P2,P3,P4}
+    \fill[black] (\P) circle (.40pt);
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\endgroup
+\caption{Three cross-sections arising from the pentagon
+family.}
+\label{fig:parallel-pentagon-family-sections}
+\end{figure}
+
+We finish with the \textit{parallel hexagon family}. It starts with a triangle family with an inscribed hexagon. The cross-sections are perpendicular to the main diagonal, and the last cross-section passes through the center of the cube. Figure~\ref{fig:hexagon-family-representative-sections} shows three representative members of the parallel hexagon family. The largest hexagon in this family has side length
+\[
+s = dfrac{\sqrt2}{2} \approx 0.707.
+\]
+
+\begin{figure}[ht!]
+\centering
+\begingroup
+\tdplotsetmaincoords{68}{122}
+\begin{tikzpicture}[line cap=round,line join=round]
+% Reusable unit cube
+\newcommand{\hexagonfamilycube}{%
+  \coordinate (O)   at (0,0,0);
+  \coordinate (X)   at (1,0,0);
+  \coordinate (Y)   at (0,1,0);
+  \coordinate (Z)   at (0,0,1);
+  \coordinate (XY)  at (1,1,0);
+  \coordinate (XZ)  at (1,0,1);
+  \coordinate (YZ)  at (0,1,1);
+  \coordinate (XYZ) at (1,1,1);
+}
+\newcommand{\drawhexagonfamilycube}{%
+  \draw[gray!72,line width=.45pt]
+    (O)--(X)--(XY)--(Y)--cycle
+    (Z)--(XZ)--(XYZ)--(YZ)--cycle
+    (O)--(Z)
+    (X)--(XZ)
+    (Y)--(YZ)
+    (XY)--(XYZ);
+}
+% -----------------------------------------------------------
+% Left: r=1/4, triangular cross-section
+% -----------------------------------------------------------
+\begin{scope}[xshift=-4.6cm]
+\begin{scope}[tdplot_main_coords,scale=2.55]
+  \hexagonfamilycube
+  % Complete cross-section of x+y+z=3/4
+  \coordinate (S1) at (3/4,0,0);
+  \coordinate (S2) at (0,3/4,0);
+  \coordinate (S3) at (0,0,3/4);
+  % Regular hexagon: permutations of (1/2,1/4,0)
+  \coordinate (H1) at (1/2,1/4,0);
+  \coordinate (H2) at (1/4,1/2,0);
+  \coordinate (H3) at (0,1/2,1/4);
+  \coordinate (H4) at (0,1/4,1/2);
+  \coordinate (H5) at (1/4,0,1/2);
+  \coordinate (H6) at (1/2,0,1/4);
+  \fill[blue!28,fill opacity=.50]
+    (S1)--(S2)--(S3)--cycle;
+  \drawhexagonfamilycube
+  \draw[blue!72!black,line width=.85pt]
+    (S1)--(S2)--(S3)--cycle;
+  \draw[black,line width=1.05pt]
+    (H1)--(H2)--(H3)--(H4)--(H5)--(H6)--cycle;
+  \foreach \P in {H1,H2,H3,H4,H5,H6}
+    \fill[black] (\P) circle (.40pt);
+\end{scope}
+%\node[font=\small,align=center] at (0,-1.88)
+%  {$s=\dfrac{\sqrt2}{4}$};
+\end{scope}
+% -----------------------------------------------------------
+% Middle: r=5/12, nonregular hexagonal cross-section
+% -----------------------------------------------------------
+\begin{scope}
+\begin{scope}[tdplot_main_coords,scale=2.55]
+  \hexagonfamilycube
+  % Complete cross-section of x+y+z=5/4
+  \coordinate (S1) at (1,1/4,0);
+  \coordinate (S2) at (1/4,1,0);
+  \coordinate (S3) at (0,1,1/4);
+  \coordinate (S4) at (0,1/4,1);
+  \coordinate (S5) at (1/4,0,1);
+  \coordinate (S6) at (1,0,1/4);
+  % Regular hexagon: permutations of (5/6,5/12,0)
+  \coordinate (H1) at (5/6,5/12,0);
+  \coordinate (H2) at (5/12,5/6,0);
+  \coordinate (H3) at (0,5/6,5/12);
+  \coordinate (H4) at (0,5/12,5/6);
+  \coordinate (H5) at (5/12,0,5/6);
+  \coordinate (H6) at (5/6,0,5/12);
+  \fill[green!32,fill opacity=.50]
+    (S1)--(S2)--(S3)--(S4)--(S5)--(S6)--cycle;
+  \drawhexagonfamilycube
+  \draw[green!60!black,line width=.85pt]
+    (S1)--(S2)--(S3)--(S4)--(S5)--(S6)--cycle;
+  \draw[black,line width=1.05pt]
+    (H1)--(H2)--(H3)--(H4)--(H5)--(H6)--cycle;
+  \foreach \P in {H1,H2,H3,H4,H5,H6}
+    \fill[black] (\P) circle (.40pt);
+\end{scope}
+%\node[font=\small,align=center] at (0,-1.88)
+%  {$s=\dfrac{5\sqrt2}{12}$};
+\end{scope}
+% -----------------------------------------------------------
+% Right: r=1/2, largest regular hexagon
+% -----------------------------------------------------------
+\begin{scope}[xshift=4.6cm]
+\begin{scope}[tdplot_main_coords,scale=2.55]
+  \hexagonfamilycube
+  % Complete regular cross-section of x+y+z=3/2
+  \coordinate (S1) at (1,1/2,0);
+  \coordinate (S2) at (1/2,1,0);
+  \coordinate (S3) at (0,1,1/2);
+  \coordinate (S4) at (0,1/2,1);
+  \coordinate (S5) at (1/2,0,1);
+  \coordinate (S6) at (1,0,1/2);
+  % Here the cross-section itself is the regular hexagon
+  \coordinate (H1) at (S1);
+  \coordinate (H2) at (S2);
+  \coordinate (H3) at (S3);
+  \coordinate (H4) at (S4);
+  \coordinate (H5) at (S5);
+  \coordinate (H6) at (S6);
+  \fill[orange!38,fill opacity=.50]
+    (S1)--(S2)--(S3)--(S4)--(S5)--(S6)--cycle;
+  \drawhexagonfamilycube
+  \draw[orange!75!black,line width=.85pt]
+    (S1)--(S2)--(S3)--(S4)--(S5)--(S6)--cycle;
+  \draw[black,line width=1.05pt]
+    (H1)--(H2)--(H3)--(H4)--(H5)--(H6)--cycle;
+  \foreach \P in {H1,H2,H3,H4,H5,H6}
+    \fill[black] (\P) circle (.40pt);
+\end{scope}
+%\node[font=\small,align=center] at (0,-1.88)
+%  {$s=\dfrac1{\sqrt2}$};
+\end{scope}
+\end{tikzpicture}
+\endgroup
+\caption{Three cross-sections arising from the hexagon family.}
+\label{fig:hexagon-family-representative-sections}
+\end{figure}
+
+We now prove that we have found the maximum inscribed hexagon.
+\begin{theorem}
+\label{thm:largesthexagon}
+The largest possible side length of a regular hexagon inscribed in a unit cube is $s = \dfrac{\sqrt2}{2} \approx 0.707$.
+\end{theorem}
+
+\begin{proof}
+
+{\color{orange}% old proof (was \sout)
+Let the hexagon have side length $s$. Its incircle has radius $r=\sqrt3\,s/2$ and is contained in the unit cube.
+
+Let $(n_1,n_2,n_3)$ be a unit normal to the hexagon's plane. The range of the $i$th coordinate on the incircle is $2r\sqrt{1-n_i^2}$. Since each coordinate range is at most $1$, we have
+\[
+4r^2(1-n_i^2)\leq1
+\qquad(i=1,2,3).
+\]
+Adding these inequalities and using $n_1^2+n_2^2+n_3^2=1$ gives $8r^2\leq3$. Substituting $r=\sqrt3\,s/2$, we obtain $s\leq\frac{\sqrt2}{2}$. The regular hexagonal cross-section through the cube's center, perpendicular to a main diagonal, attains this bound.
+}
+
+Let the hexagon have side length $s$. Its incircle has radius
+$r=\sqrt3\,s/2$ and lies inside the unit cube.
+
+Choose perpendicular radius vectors
+$a=(a_1,a_2,a_3)$ and $b=(b_1,b_2,b_3)$.
+Writing $c=(c_1,c_2,c_3)$ for the center, parametrize the circle by
+\[
+\gamma(t)=c+a\cos t+b\sin t,\qquad 0\leq t\leq2\pi.
+\]
+For each $i\in\{1,2,3\}$, set $M_i=\sqrt{a_i^2+b_i^2}$.
+If $M_i>0$, choose $\phi_i$ such that
+$a_i=M_i\cos\phi_i$ and $b_i=M_i\sin\phi_i$. Then
+\[
+\gamma_i(t)=c_i+M_i\cos(t-\phi_i),
+\]
+so the $i$th coordinate varies from $c_i-M_i$ to $c_i+M_i$.
+The same conclusion holds when $M_i=0$.
+
+\begin{center}
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[line cap=round,line join=round,font=\small]
+  % The circle, drawn in its own plane.
+  \begin{scope}
+    \draw[blue!65!black,thick] (0,0) circle (1.25);
+    \fill (0,0) circle (1.4pt);
+    \node[below left] at (0,0) {$c$};
+    \draw[->,thick] (0,0)--(1.25,0)
+      node[below right] {$a$};
+    \draw[->,thick] (0,0)--(0,1.25)
+      node[above left] {$b$};
+    \draw[blue!65!black,thick] (0,0)--(1.024,0.717);
+    \fill[blue!65!black] (1.024,0.717) circle (1.5pt);
+    \node[above right] at (1.024,0.717) {$\gamma(t)$};
+    \draw[densely dashed] (1.024,0)--(1.024,0.717)--(0,0.717);
+    \draw (0.36,0) arc[start angle=0,end angle=35,radius=0.36];
+    \node at (0.49,0.15) {$t$};
+    \node[align=center] at (0,-1.65)
+      {Two perpendicular radii\\$|a|=|b|=r$};
+  \end{scope}
+
+  % One coordinate as the point travels around the circle.
+  \begin{scope}[xshift=4.9cm]
+    \draw[->] (0,-1.12)--(0,1.2) node[above] {$\gamma_i(t)$};
+    \draw[->] (0,0)--(4.05,0) node[below] {$t$};
+    \draw[gray,densely dashed] (0,0.8)--(4.1,0.8);
+    \draw[gray,densely dashed] (0,-0.8)--(4.1,-0.8);
+    \node[left] at (0,0.8) {$c_i+M_i$};
+    \node[left] at (0,0) {$c_i$};
+    \node[left] at (0,-0.8) {$c_i-M_i$};
+    \draw[blue!65!black,thick,domain=0:4,samples=81]
+      plot (\x,{0.8*cos(90*\x-35)});
+    \draw[<->,thick] (4.45,-0.8)--(4.45,0.8)
+      node[midway,right] {$2M_i\leq1$};
+    \node[align=center] at (2,-1.65)
+      {Each coordinate stays in $[0,1]$\\
+       $M_i=\sqrt{a_i^2+b_i^2}$};
+  \end{scope}
+\end{tikzpicture}%
+}
+\end{center}
+
+Since the circle lies inside the unit cube, each coordinate range
+has length at most $1$. Thus
+\[
+2M_i\leq1,
+\qquad\text{hence}\qquad
+a_i^2+b_i^2\leq\frac14
+\qquad(i=1,2,3).
+\]
+Adding these inequalities and using $|a|=|b|=r$ gives
+\[
+2r^2=\sum_{i=1}^3(a_i^2+b_i^2)\leq\frac34.
+\]
+Substituting $r=\sqrt3\,s/2$ yields $s\leq\sqrt2/2$.
+The regular hexagonal cross-section through the cube's center,
+perpendicular to a main diagonal, attains this bound.
+
+
+\end{proof}
+
+
+
+
+\section{Inscribing Polygons in a Triangle, Almost}
+\label{sec:triangle-inscription-almost}
+
+Inscribing squares, regular pentagons, and hexagons in triangles was very fruitful. Can we use triangles for regular $n$-gons with larger $n$?
+
+We took the left two cross-sections in Figure~\ref{fig:three-heptagon-cross-sections} and extended the quadrilateral and the pentagon to triangles as shown in Figure~\ref{fig:heptagon-cross-sections-in-fixedtriangles}.
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round]
+% The three outer triangles have the same displayed height: 3.6 cm.
+% -----------------------------------------------------------
+% Four-face class
+% -----------------------------------------------------------
+\begin{scope}[xshift=-5.7cm]
+\begin{scope}[scale=1.34606081]
+  % Isosceles triangle obtained by extending the sloping sides
+  \coordinate (T1) at (-0.61043046,0);
+  \coordinate (T2) at ( 0.61043046,0);
+  \coordinate (T3) at ( 0.00000000,2.67447055);
+  % Complete quadrilateral cross-section
+  \coordinate (S1) at ( 0.61043046,0.00000000);
+  \coordinate (S2) at ( 0.37599895,1.02711154);
+  \coordinate (S3) at (-0.37599895,1.02711154);
+  \coordinate (S4) at (-0.61043046,0.00000000);
+  % Regular heptagon
+  \coordinate (P0) at (-0.23443151,0.00000000);
+  \coordinate (P1) at ( 0.23443151,0.00000000);
+  \coordinate (P2) at ( 0.52676282,0.36657187);
+  \coordinate (P3) at ( 0.42243098,0.82367951);
+  \coordinate (P4) at ( 0.00000000,1.02711154);
+  \coordinate (P5) at (-0.42243098,0.82367951);
+  \coordinate (P6) at (-0.52676282,0.36657187);
+  % Outer triangle
+  \draw[gray!75,line width=.85pt]
+    (T1)--(T2)--(T3)--cycle;
+  % Cross-section and heptagon fills
+  \fill[blue!35,fill opacity=.34]
+    (S1)--(S2)--(S3)--(S4)--cycle;
+  \fill[black!16,fill opacity=.60]
+    (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+  % Cross-section and heptagon outlines
+  \draw[blue!70!black,line width=.85pt]
+    (S1)--(S2)--(S3)--(S4)--cycle;
+  \draw[black,line width=1.05pt]
+    (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+  % Heptagon vertices
+  \foreach \P in {P0,P1,P2,P3,P4,P5,P6}
+    \fill[black] (\P) circle (.42pt);
+  % Triangle vertices
+  \foreach \T in {T1,T2,T3}
+    \fill[gray!75] (\T) circle (.42pt);
+\end{scope}
+\end{scope}
+% -----------------------------------------------------------
+% Five-face class
+% The cross-section remains rotated 180 degrees
+% -----------------------------------------------------------
+\begin{scope}[xshift=-1.2cm]
+\begin{scope}[scale=2.53141329]
+  % Isosceles triangle
+  \coordinate (T1) at (-1.13411122,0);
+  \coordinate (T2) at ( 1.13411122,0);
+  \coordinate (T3) at ( 0.00000000,1.42213048);
+  % Complete pentagonal cross-section
+  \coordinate (S1) at ( 0.00000000,1.42213048);
+  \coordinate (S2) at ( 0.70710678,0.53544663);
+  \coordinate (S3) at ( 0.28010234,0.00000000);
+  \coordinate (S4) at (-0.28010234,0.00000000);
+  \coordinate (S5) at (-0.70710678,0.53544663);
+  % Regular heptagon
+  \coordinate (P0) at (-0.56705561,0.71106524);
+  \coordinate (P1) at (-0.25236349,1.10567668);
+  \coordinate (P2) at ( 0.25236349,1.10567668);
+  \coordinate (P3) at ( 0.56705561,0.71106524);
+  \coordinate (P4) at ( 0.45474329,0.21899282);
+  \coordinate (P5) at ( 0.00000000,0.00000000);
+  \coordinate (P6) at (-0.45474329,0.21899282);
+  % Outer triangle
+  \draw[gray!75,line width=.85pt]
+    (T1)--(T2)--(T3)--cycle;
+  % Cross-section and heptagon fills
+  \fill[red!38,fill opacity=.34]
+    (S1)--(S2)--(S3)--(S4)--(S5)--cycle;
+  \fill[black!16,fill opacity=.60]
+    (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+  % Cross-section and heptagon outlines
+  \draw[red!72!black,line width=.85pt]
+    (S1)--(S2)--(S3)--(S4)--(S5)--cycle;
+  \draw[black,line width=1.05pt]
+    (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+  % Heptagon vertices
+  \foreach \P in {P0,P1,P2,P3,P4,P5,P6}
+    \fill[black] (\P) circle (.42pt);
+  % Triangle vertices
+  \foreach \T in {T1,T2,T3}
+    \fill[gray!75] (\T) circle (.42pt);
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{Two cross-sections with inscribed heptagons inside isosceles triangles.}
+\label{fig:heptagon-cross-sections-in-fixedtriangles}
+\end{figure}
+
+What is interesting about these two examples is that we can uniquely calculate the top angles of the triangles. The triangle corresponding to the four-sided cross-section has a top angle of $180^\circ/7$. For the five-face case, the triangle has a top angle of $540^\circ/7$. And both triangles are isosceles.
+
+It is easy to build any isosceles acute triangle as a cross-section next to a corner of the cube. If we build such a cross-section that is similar to the first triangle, then such a cross-section contains six vertices of a regular heptagon. By performing a homothety, we can hope that the last vertex will reach the surface of the cube before the other parts of the heptagon go outside of the cube. This is exactly how such a cross-section can be found. The calculation in Appendix~\ref{app:heptagons}, Case~I, gives the side length
+\[s = \sqrt{\frac{2}{\cos(\pi/7)}-2}
+\approx 0.469,\\%0.4688630166.
+\]
+If we start with the second triangle, we can use the same argument and find the cross-section using a homothety. We need two more vertices to touch the surface of the cube at the same time. We can guarantee that this will happen if we place the triangular section symmetrically with respect to the cube's symmetry. The calculation in Appendix~\ref{app:heptagons}, Case~II, gives the side length
+\[s =
+\frac{2\sin(\pi/7)\sqrt{1+\cos(3\pi/7)}}
+{1+\cos(\pi/7)}
+\approx 0.505.\\%0.5047269767
+\]
+
+Figure~\ref{fig:two-heptagon-classes} shows the two heptagons inscribed in the cube.
+
+\begin{figure}[ht!]
+\centering
+\tdplotsetmaincoords{68}{122}
+\begin{tikzpicture}[line cap=round,line join=round]
+% Reusable cube coordinates and edges inside each panel.
+\newcommand{\unitcube}{%
+  \coordinate (O)   at (0,0,0);
+  \coordinate (X)   at (1,0,0);
+  \coordinate (Y)   at (0,1,0);
+  \coordinate (Z)   at (0,0,1);
+  \coordinate (XY)  at (1,1,0);
+  \coordinate (XZ)  at (1,0,1);
+  \coordinate (YZ)  at (0,1,1);
+  \coordinate (XYZ) at (1,1,1);
+}
+\newcommand{\drawcube}{%
+  \draw[gray!72,line width=.45pt]
+    (O)--(X)--(XY)--(Y)--cycle
+    (Z)--(XZ)--(XYZ)--(YZ)--cycle
+    (O)--(Z) (X)--(XZ) (Y)--(YZ) (XY)--(XYZ);
+}
+% -----------------------------------------------------------
+% Four-face class
+% -----------------------------------------------------------
+\begin{scope}[xshift=-4.7cm]
+\begin{scope}[
+  tdplot_main_coords,
+  scale=2.45,
+  shift={(-.5,-.5,-.5)}
+]
+\unitcube
+% Complete quadrilateral cross-section
+\coordinate (S1) at (0,0,0.86327903);
+\coordinate (S2) at (1,0,0.53174281);
+\coordinate (S3) at (1,0.53174281,0);
+\coordinate (S4) at (0,0.86327903,0);
+% Regular heptagon
+\coordinate (P0) at (0,0.59740762,0.26587140);
+\coordinate (P1) at (0,0.26587140,0.59740762);
+\coordinate (P2) at (0.35689587,0,0.74495512);
+\coordinate (P3) at (0.80193774,0,0.59740762);
+\coordinate (P4) at (1,0.26587140,0.26587140);
+\coordinate (P5) at (0.80193774,0.59740762,0);
+\coordinate (P6) at (0.35689587,0.74495512,0);
+\fill[blue!35,fill opacity=.34]
+  (S1)--(S2)--(S3)--(S4)--cycle;
+\fill[black!16,fill opacity=.60]
+  (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+\drawcube
+\draw[blue!70!black,line width=.85pt]
+  (S1)--(S2)--(S3)--(S4)--cycle;
+\draw[black,line width=1.05pt]
+  (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+\foreach \P in {P0,P1,P2,P3,P4,P5,P6}
+  \fill[black] (\P) circle (.42pt);
+\end{scope}
+\node[align=center,font=\small] at (0,-2.05)
+  {four faces};
+\end{scope}
+% -----------------------------------------------------------
+% Five-face class
+% -----------------------------------------------------------
+\begin{scope}
+\begin{scope}[
+  tdplot_main_coords,
+  scale=2.45,
+  shift={(-.5,-.5,-.5)}
+]
+\unitcube
+% Complete pentagonal cross-section
+\coordinate (S1) at (0,0,0.85804829);
+\coordinate (S2) at (1,0,0.32306393);
+\coordinate (S3) at (1,0.60387547,0);
+\coordinate (S4) at (0.60387547,1,0);
+\coordinate (S5) at (0,1,0.32306393);
+% Regular heptagon
+\coordinate (P0) at (0,0.80193774,0.42902415);
+\coordinate (P1) at (0,0.35689587,0.66711458);
+\coordinate (P2) at (0.35689587,0,0.66711458);
+\coordinate (P3) at (0.80193774,0,0.42902415);
+\coordinate (P4) at (1,0.35689587,0.13213023);
+\coordinate (P5) at (0.80193774,0.80193774,0);
+\coordinate (P6) at (0.35689587,1,0.13213023);
+\fill[red!38,fill opacity=.34]
+  (S1)--(S2)--(S3)--(S4)--(S5)--cycle;
+\fill[black!16,fill opacity=.60]
+  (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+\drawcube
+\draw[red!72!black,line width=.85pt]
+  (S1)--(S2)--(S3)--(S4)--(S5)--cycle;
+\draw[black,line width=1.05pt]
+  (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle;
+\foreach \P in {P0,P1,P2,P3,P4,P5,P6}
+  \fill[black] (\P) circle (.42pt);
+\end{scope}
+\node[align=center,font=\small] at (0,-2.05)
+  {five faces};
+\end{scope}
+\end{tikzpicture}
+\caption{Two regular heptagons inscribed in a unit cube.}
+\label{fig:two-heptagon-classes}
+\end{figure}
+
+Now we use a similar idea on a nonagon. The potential nonagon can be inscribed in a hexagonal cross-section as in Figure~\ref{fig:nonagon-face-pattern}. This cross-section has a three-fold symmetry. Moreover, it is equiangular, with every interior angle equal to $120^\circ$. In particular, such a hexagon can be inscribed into a regular triangle as in Figure~\ref{fig:nonagon-hexagon-triangle}. 
+
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round,scale=1.2]
+  % The outer triangle has displayed height 3.6 cm.
+  \pgfmathsetmacro{\cc}{cos(20)}
+  \pgfmathsetmacro{\rt}{sqrt(3)}
+  % Equilateral triangle, with its base on y=0.
+  \coordinate (T1) at (-\rt,0);
+  \coordinate (T2) at ( \rt,0);
+  \coordinate (T3) at (0,3);
+  % The nonagon from Figure 3, translated upward by one unit.
+  % Its orientation and vertical axis of symmetry are unchanged.
+  \foreach \i in {1,...,9} {
+    \pgfmathsetmacro{\ang}{110-40*(\i-1)}
+    \coordinate (A\i) at ({cos(\ang)},{1+sin(\ang)});
+  }
+  % The same hexagonal cross-section as in Figure 3.
+  \coordinate (H1) at ({ (2-\cc)/\rt},{1+\cc});
+  \coordinate (H2) at ({ (1+\cc)/\rt},{2-\cc});
+  \coordinate (H3) at ({ (2*\cc-1)/\rt},0);
+  \coordinate (H4) at ({-(2*\cc-1)/\rt},0);
+  \coordinate (H5) at ({-(1+\cc)/\rt},{2-\cc});
+  \coordinate (H6) at ({-(2-\cc)/\rt},{1+\cc});
+  % Outer triangle.
+  \draw[gray!75,line width=.85pt]
+    (T1)--(T2)--(T3)--cycle;
+  % Hexagon and nonagon fills.
+  \fill[blue!35,fill opacity=.34]
+    (H1)--(H2)--(H3)--(H4)--(H5)--(H6)--cycle;
+  \fill[black!16,fill opacity=.60]
+    (A1)--(A2)--(A3)--(A4)--(A5)--(A6)--(A7)--(A8)--(A9)--cycle;
+  % Hexagon and nonagon outlines.
+  \draw[blue!70!black,line width=.85pt]
+    (H1)--(H2)--(H3)--(H4)--(H5)--(H6)--cycle;
+  \draw[black,line width=1.05pt]
+    (A1)--(A2)--(A3)--(A4)--(A5)--(A6)--(A7)--(A8)--(A9)--cycle;
+  % Nonagon vertices.
+  \foreach \i in {1,...,9}
+    \fill[black] (A\i) circle (.42pt);
+  % Triangle vertices.
+  \foreach \i in {1,2,3}
+    \fill[gray!75] (T\i) circle (.42pt);
+\end{tikzpicture}
+\caption{A regular nonagon inscribed in a hexagon inscribed in an
+  equilateral triangle.}
+\label{fig:nonagon-hexagon-triangle}
+\end{figure}
+
+We know that we can get regular triangles as a cross-section in a plane that is perpendicular to the main diagonal. If we start from the corner and move the cross-section to the center of the cube, the cross-section is a regular triangle for some time, then it becomes a hexagon with three-fold symmetry and angles of $120^\circ$, then it becomes a regular hexagon. The hexagonal cross-sections perpendicular to a main diagonal have the same angle pattern as the required cross-section for the nonagon. Thus, matching the ratio of their alternating side lengths makes the two hexagons similar. The ratio between two adjacent sides of the hexagon changes continuously from 0 to~1. Therefore, by the intermediate value theorem, any ratio in $(0,1]$ can be achieved. Thus, we are guaranteed that we can find the nonagon we are looking for. The side length, derived in Theorem~\ref{thm:nonagonsizes} below, is
+\[
+s=\sqrt6\tan 10^\circ
+   =\sqrt6\tan\frac{\pi}{18}
+   \approx0.432.
+\]
+
+The image of how it is inscribed is in Figure~\ref{fig:unique-nonagon}.
+
+\begin{figure}[ht!]
+\centering
+\tdplotsetmaincoords{68}{122}
+\begin{tikzpicture}[line cap=round,line join=round]
+% Exact parameters
+\pgfmathsetmacro{\ct}{cos(20)}
+\pgfmathsetmacro{\st}{sin(20)}
+\pgfmathsetmacro{\uu}{3/(2*(1+\ct))}
+\pgfmathsetmacro{\vv}{(2-\ct-sqrt(3)*\st)/(2*(1+\ct))}
+\pgfmathsetmacro{\ww}{(2-\ct+sqrt(3)*\st)/(2*(1+\ct))}
+\pgfmathsetmacro{\dd}{(2-\ct)/(1+\ct)}
+% -----------------------------------------------------------
+% Left panel: cube, cross-section, and nonagon
+% -----------------------------------------------------------
+\begin{scope}[xshift=-3.4cm]
+\begin{scope}[tdplot_main_coords,scale=2.5]
+% Unit cube
+\coordinate (O)   at (0,0,0);
+\coordinate (X)   at (1,0,0);
+\coordinate (Y)   at (0,1,0);
+\coordinate (Z)   at (0,0,1);
+\coordinate (XY)  at (1,1,0);
+\coordinate (XZ)  at (1,0,1);
+\coordinate (YZ)  at (0,1,1);
+\coordinate (XYZ) at (1,1,1);
+% Hexagonal cross-section
+\coordinate (S1) at (0,\dd,1);
+\coordinate (S2) at (\dd,0,1);
+\coordinate (S3) at (1,0,\dd);
+\coordinate (S4) at (1,\dd,0);
+\coordinate (S5) at (\dd,1,0);
+\coordinate (S6) at (0,1,\dd);
+% Regular nonagon, in cyclic order
+\coordinate (P0) at (0,\uu,\uu);
+\coordinate (P1) at (\vv,\ww,1);
+\coordinate (P2) at (\ww,\vv,1);
+\coordinate (P3) at (\uu,0,\uu);
+\coordinate (P4) at (1,\vv,\ww);
+\coordinate (P5) at (1,\ww,\vv);
+\coordinate (P6) at (\uu,\uu,0);
+\coordinate (P7) at (\ww,1,\vv);
+\coordinate (P8) at (\vv,1,\ww);
+% Fills
+\fill[blue!35,fill opacity=.38]
+  (S1)--(S2)--(S3)--(S4)--(S5)--(S6)--cycle;
+\fill[black!13,fill opacity=.68]
+  (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--(P7)--(P8)--cycle;
+% Cube edges
+\draw[gray!72,line width=.48pt]
+  (O)--(X)--(XY)--(Y)--cycle
+  (Z)--(XZ)--(XYZ)--(YZ)--cycle
+  (O)--(Z) (X)--(XZ) (Y)--(YZ) (XY)--(XYZ);
+% Cross-section and nonagon
+\draw[blue!72!black,line width=.90pt]
+  (S1)--(S2)--(S3)--(S4)--(S5)--(S6)--cycle;
+\draw[black,line width=1.10pt]
+  (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--(P7)--(P8)--cycle;
+\foreach \P in {P0,P1,P2,P3,P4,P5,P6,P7,P8}
+  \fill[black] (\P) circle (.45pt);
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\caption{A regular nonagon inscribed in a unit cube.}
+\label{fig:unique-nonagon}
+\end{figure}
+
+\begin{theorem}
+\label{thm:nonagonsizes}
+A regular nonagon can be nontrivially inscribed in the unit cube
+if and only if its side length is
+\[
+s=\sqrt6\tan\frac{\pi}{18}.
+\]
+\end{theorem}
+
+\begin{proof}
+{\color{orange} Existence follows from the construction above.
+
+By Lemma~\ref{lem:odd}, each pair of opposite cube faces contains at most three nonagon vertices. Since there are nine vertices, each pair contains exactly three, and no vertex belongs to two cube faces. Each pair therefore supports an edge on one face and the opposite vertex on the other.
+
+Let $R$ be the circumradius of the nonagon. The distance, within its plane, between each such pair of supporting lines is
+\[
+d=R\left(1+\cos\frac{\pi}{9}\right).
+\]
+Let $(n_1,n_2,n_3)$ be a unit normal to the nonagon's plane. The corresponding coordinate range is
+$d\sqrt{1-n_i^2}$, which equals $1$ for each $i$. Squaring and adding gives
+\[
+3=d^2\sum_{i=1}^3(1-n_i^2)=2d^2.
+\]
+Consequently,
+\[
+s=2R\sin\frac{\pi}{9}
+=\sqrt6\,
+\frac{\sin(\pi/9)}{1+\cos(\pi/9)}
+=\sqrt6\tan\frac{\pi}{18}.
+\]
+}
+
+Existence follows from the construction above.
+
+By Lemma~\ref{lem:odd}, the nine vertices are partitioned into
+three groups of three, one for each pair of opposite cube faces.
+Each group consists of an edge on one face and its opposite vertex
+on the other.
+
+Let $R$ be the circumradius and put $\alpha=\pi/9$.
+Choose perpendicular radius vectors $a=(a_1,a_2,a_3)$ and
+$b=(b_1,b_2,b_3)$, and write
+\[
+\gamma(t)=c+a\cos t+b\sin t,
+\qquad M_i=\sqrt{a_i^2+b_i^2}.
+\]
+Here $c$ is the center, and $M_i$ is the amplitude of the
+circumcircle's $i$th coordinate.
+
+For the $i$th pair of faces, the edge is a line of constant
+$i$th coordinate. The diameter perpendicular to this edge passes
+through the opposite vertex. Thus, up to reversing this coordinate,
+the vertex has value $c_i-M_i$, while the edge endpoints have value
+$c_i+M_i\cos\alpha$, as illustrated below.
+
+\begin{center}
+\begin{tikzpicture}[line cap=round,line join=round,
+                    scale=1.05,font=\small]
+  \coordinate (C) at (0,0);
+  \coordinate (F) at ({1.5*cos(20)},0);
+  \foreach \k in {0,...,8} {
+    \coordinate (N\k) at ({20+40*\k}:1.5);
+  }
+
+  % Circumcircle and regular nonagon, viewed in their plane.
+  \draw[gray,densely dashed] (C) circle (1.5);
+  \draw[blue!65!black,thick,fill=blue!5]
+    (N0) \foreach \k in {1,...,8} {--(N\k)} --cycle;
+
+  % Intersections of opposite cube faces with the polygon plane.
+  \draw[gray] (-1.5,-2.05)--(-1.5,1.65);
+  \draw[gray] ({1.5*cos(20)},-2.05)--({1.5*cos(20)},1.65);
+  \draw[orange!80!black,very thick] (N8)--(N0);
+  \fill[orange!80!black] (N4) circle (2pt);
+
+  \node[above,align=center] at (-1.5,1.65)
+    {One vertex\\on one face};
+  \node[above,align=center] at ({1.5*cos(20)},1.65)
+    {An edge\\on the opposite face};
+
+  % Radius, apothem, and half of the central angle of an edge.
+  \draw[densely dashed] (C)--(N0);
+  \draw (C)--(N4) node[midway,below=4pt] {$R$};
+  \draw (C)--(F)
+    node[midway,below=4pt,font=\scriptsize] {$R\cos\alpha$};
+  \draw (0.5,0) arc[start angle=0,end angle=20,radius=0.5];
+  \node at (0.76,0.14) {$\alpha$};
+  \draw ({1.5*cos(20)-0.11},0)--
+    ({1.5*cos(20)-0.11},0.11)--({1.5*cos(20)},0.11);
+
+  \fill (C) circle (1.4pt);
+  \node[above left] at (C) {$c$};
+  \draw[<->,thick] (-1.5,-1.95)--({1.5*cos(20)},-1.95)
+    node[midway,below] {$d=R(1+\cos\alpha)$};
+\end{tikzpicture}
+\end{center}
+
+Since the two supporting faces have coordinate values $0$ and $1$,
+\[
+(1+\cos\alpha)M_i=1
+\qquad(i=1,2,3).
+\]
+Using $|a|=|b|=R$, we obtain
+\[
+2R^2=\sum_{i=1}^3(a_i^2+b_i^2)
+     =\sum_{i=1}^3M_i^2
+     =\frac{3}{(1+\cos\alpha)^2}.
+\]
+Therefore the side length is
+\[
+s=2R\sin\alpha
+ =\sqrt6\,\frac{\sin\alpha}{1+\cos\alpha}
+ =\sqrt6\tan\frac{\alpha}{2}
+ =\sqrt6\tan\frac{\pi}{18}.
+\]
+\end{proof}
+
+\section{Another Pentagonal Family}
+\label{sec:second-pentagon-family}
+
+The parallel pentagon family we build in Section~\ref{sec:triangle-inscription} stops at side length $\sqrt{2\sqrt5-4}\approx0.687$. Can we do better? This time, instead of keeping the cutting planes parallel, we let them tilt.
+
+Imagine the cube as a box with a floor, a ceiling, and four walls. Begin with a regular pentagon lying flat on the floor, with a symmetry axis along a diagonal of the floor. Enlarge and position it so that four vertices touch the four walls, while the fifth lies in the interior of the floor, as shown on the first panel in Figure~\ref{fig:second-pentagon-family-sections}.
+
+Two diagonals of the pentagon determine its widths in the directions of the floor edges. Each has length $\varphi s$ and makes an angle of $9^\circ$ with the corresponding floor edge. Thus, the starting side length is
+\[
+s_0=\frac{1}{\varphi\cos9^\circ}\approx0.626,
+\qquad
+\varphi=\frac{1+\sqrt5}{2}.
+\]
+This flat position is excluded by our definition, but it gives us a limiting starting point.
+
+Now tilt the pentagon upward, keeping it symmetric with respect to the vertical plane through that diagonal. Keep the fifth vertex on the floor, and enlarge and slide the pentagon so that each of the other four vertices stays on the cube's wall. For a small positive tilt, the complete cross-section is a pentagon, with one vertex of our regular pentagon on each side, as seen in the second panel in Figure~\ref{fig:second-pentagon-family-sections}. Later, the cutting plane reaches an upper corner of the cube, as seen in the third panel in Figure~\ref{fig:second-pentagon-family-sections}. After that, in the fourth panel, the cross-section becomes a hexagon.
+
+\begin{figure}[ht!]
+\centering
+\begingroup
+\tdplotsetmaincoords{68}{122}
+\pgfmathsetmacro{\phiG}{(1+sqrt(5))/2}
+\pgfmathsetmacro{\sZeroG}{1/(\phiG*cos(9))}
+\def\sCornerG{0.6968060227021859}
+\pgfmathsetmacro{\sMaxG}{(1+sqrt(3)+sqrt(5)-sqrt(15))/sqrt(2)}
+% Cube coordinates and edges, reused in all five panels.
+\newcommand{\secondpentagoncube}{%
+  \coordinate (O)   at (0,0,0);
+  \coordinate (X)   at (1,0,0);
+  \coordinate (Y)   at (0,1,0);
+  \coordinate (Z)   at (0,0,1);
+  \coordinate (XY)  at (1,1,0);
+  \coordinate (XZ)  at (1,0,1);
+  \coordinate (YZ)  at (0,1,1);
+  \coordinate (XYZ) at (1,1,1);
+}
+\newcommand{\drawsecondpentagoncube}{%
+  \draw[gray!72,line width=.45pt]
+    (O)--(X)--(XY)--(Y)--cycle
+    (Z)--(XZ)--(XYZ)--(YZ)--cycle
+    (O)--(Z) (X)--(XZ) (Y)--(YZ) (XY)--(XYZ);
+}
+% Regular pentagon coordinates, used in all five panels.
+% The parameters are side length \ss, \rr=\ss/sqrt(2),
+% and the height \ZZ of its highest side.
+\newcommand{\drawsecondpentagon}{%
+  \pgfmathsetmacro{\bx}{1-sqrt(2)*\ss*cos(36)}
+  \pgfmathsetmacro{\cc}{\phiG*(1-\rr)}
+  \pgfmathsetmacro{\bz}{\ZZ/(\phiG*\phiG)}
+  \coordinate (A) at (0,\rr,\ZZ);
+  \coordinate (B) at (\bx,1,\bz);
+  \coordinate (C) at (\cc,\cc,0);
+  \coordinate (D) at (1,\bx,\bz);
+  \coordinate (E) at (\rr,0,\ZZ);
+  \draw[black,line width=1.05pt]
+    (A)--(B)--(C)--(D)--(E)--cycle;
+  \foreach \P in {A,B,C,D,E}
+    \fill[black] (\P) circle (.38pt);
+}
+% Flat limiting position: handle it separately, since the
+% tilted-plane formula divides by the height, which is zero here.
+\newcommand{\secondpentagonfloor}{%
+  \pgfmathsetmacro{\ss}{\sZeroG}
+  \pgfmathsetmacro{\rr}{\ss/sqrt(2)}
+  \def\ZZ{0}
+  \secondpentagoncube
+  % At the flat position the complete section is the whole floor.
+  \fill[violet!28,fill opacity=.50]
+    (O)--(X)--(XY)--(Y)--cycle;
+  \drawsecondpentagoncube
+  \draw[violet!72!black,line width=.80pt]
+    (O)--(X)--(XY)--(Y)--cycle;
+  \drawsecondpentagon
+}
+% A positively tilted member of the family.
+% Optional #1: 1 for the corner-contact panel, 0 otherwise.
+% #2 = side length; #3 = base color.
+\newcommand{\secondpentagonpanel}[3][0]{%
+  \pgfmathsetmacro{\ss}{#2}
+  \pgfmathsetmacro{\rr}{\ss/sqrt(2)}
+  \pgfmathsetmacro{\hh}{2*\phiG*(1-\rr)}
+  \ifnum#1=1\relax
+    % Enforce k=h, so the plane passes through (0,0,1).
+    % This avoids a tiny extra side caused by rounding.
+    \let\kk\hh
+    \pgfmathsetmacro{\ZZ}{1-\rr/\hh}
+    \def\axisz{1}
+  \else
+    \pgfmathsetmacro{\ZZ}{sqrt(
+      -(2+sqrt(5))/2*\ss*\ss
+      +sqrt(2)*(7+3*sqrt(5))/2*\ss
+      -(3+sqrt(5))
+    )}
+    \pgfmathsetmacro{\kk}{(\hh-\rr)/\ZZ}
+    \pgfmathsetmacro{\axisz}{\hh/\kk}
+  \fi
+  \pgfmathsetmacro{\base}{\hh-1}
+  \pgfmathsetmacro{\sidez}{(\hh-1)/\kk}
+  \pgfmathsetmacro{\topcut}{\hh-\kk}
+  \secondpentagoncube
+  % Complete cross-section of x+y+kk*z=hh.
+  \ifdim\axisz pt>1pt
+    % After corner contact: a hexagon.
+    \coordinate (S1) at (0,\topcut,1);
+    \coordinate (S2) at (\topcut,0,1);
+    \coordinate (S3) at (1,0,\sidez);
+    \coordinate (S4) at (1,\base,0);
+    \coordinate (S5) at (\base,1,0);
+    \coordinate (S6) at (0,1,\sidez);
+    \def\sectionpath{%
+      (S1)--(S2)--(S3)--(S4)--(S5)--(S6)--cycle}
+  \else
+    % Before and at corner contact: a pentagon.
+    \coordinate (S1) at (0,1,\sidez);
+    \coordinate (S2) at (0,0,\axisz);
+    \coordinate (S3) at (1,0,\sidez);
+    \coordinate (S4) at (1,\base,0);
+    \coordinate (S5) at (\base,1,0);
+    \def\sectionpath{%
+      (S1)--(S2)--(S3)--(S4)--(S5)--cycle}
+  \fi
+  \fill[#3!28,fill opacity=.50] \sectionpath;
+  \drawsecondpentagoncube
+  \draw[#3!72!black,line width=.80pt] \sectionpath;
+  \drawsecondpentagon
+  % Mark the upper cube corner in the third panel.
+  \ifnum#1=1\relax
+    \fill[#3!72!black] (Z) circle (.65pt);
+  \fi
+}
+\begin{tikzpicture}[line cap=round,line join=round]
+% Three panels in the first row and two centered in the second.
+% Every cube has the same scale, viewing direction, and center height.
+% Top left: flat limiting position.
+\begin{scope}[xshift=-4.6cm,yshift=2.6cm]
+  \begin{scope}[tdplot_main_coords,scale=2.55,
+                shift={(-.5,-.5,-.5)}]
+    \secondpentagonfloor
+  \end{scope}
+%  \node[font=\small,align=center,anchor=north] at (0,-2.05)
+%    {$s=s_0\approx0.626$\\on the floor (excluded)};
+\end{scope}
+% Top middle: first positively tilted example.
+\begin{scope}[yshift=2.6cm]
+  \begin{scope}[tdplot_main_coords,scale=2.55,
+                shift={(-.5,-.5,-.5)}]
+    \secondpentagonpanel{2/3}{blue}
+  \end{scope}
+%  \node[font=\small,anchor=north] at (0,-2.05)
+%    {$s=\frac23$};
+\end{scope}
+% Top right: a pentagonal section through the upper corner.
+\begin{scope}[xshift=4.6cm,yshift=2.6cm]
+  \begin{scope}[tdplot_main_coords,scale=2.55,
+                shift={(-.5,-.5,-.5)}]
+    \secondpentagonpanel[1]{\sCornerG}{red}
+  \end{scope}
+%  \node[font=\small,align=center,anchor=north] at (0,-2.05)
+%    {$s\approx0.696806$\\through a corner};
+\end{scope}
+% Bottom left: a larger tilted member.
+\begin{scope}[xshift=-2.3cm,yshift=-2.6cm]
+  \begin{scope}[tdplot_main_coords,scale=2.55,
+                shift={(-.5,-.5,-.5)}]
+    \secondpentagonpanel{0.74}{green}
+  \end{scope}
+%  \node[font=\small,anchor=north] at (0,-2.05)
+%    {$s=0.74$};
+\end{scope}
+% Bottom right: the highest side reaches the ceiling.
+\begin{scope}[xshift=2.3cm,yshift=-2.6cm]
+  \begin{scope}[tdplot_main_coords,scale=2.55,
+                shift={(-.5,-.5,-.5)}]
+    \secondpentagonpanel{\sMaxG}{orange}
+  \end{scope}
+%  \node[font=\small,anchor=north] at (0,-2.05)
+%    {$s=s_{\max}\approx0.774$};
+\end{scope}
+\end{tikzpicture}
+\endgroup
+\caption{The second pentagon family, starting with its excluded flat limiting position.}
+\label{fig:second-pentagon-family-sections}
+\end{figure}
+
+The motion stops when the pentagon's highest side reaches the ceiling, as seen in the fifth panel. Its endpoints arrive together, and the pentagon now touches all six faces of the cube. This is the largest member of the family, with side length
+\[
+s_{\max}
+=\frac{\sqrt2+\sqrt6+\sqrt{10}-\sqrt{30}}{2}
+\approx0.774.
+\]
+
+The side lengths in this family therefore range over
+\[
+\frac{1}{\varphi\cos9^\circ}<s\leq s_{\max}.
+\]
+Since $s_0<\sqrt{2\sqrt5-4}$, the two pentagon families overlap in side length. Together, they provide nontrivially inscribed regular pentagons of every side length
+\[
+0<s\leq s_{\max}.
+\]
+
+The coordinates and calculations for this family, including the corner-contact position, are given in Appendix~\ref{app:tilted-pentagon}. We now prove that $s_{\max}$ is the maximum possible side. The main idea is to use the diagonals rather than the sides. The five unoriented diagonal directions of a regular pentagon are equally spaced by $36^\circ$, and every side is parallel to one of these diagonal directions. The following technical lemma is proved in Appendix~\ref{app:decagonwidth}.
+
+\begin{lemma}
+\label{lem:decagonwidth}
+Let $q_1,q_2,\ldots,q_5$ be unit vectors in a plane whose unoriented directions are separated successively by $36^\circ$. For every orthonormal basis $e_1,e_2,e_3$ of $\mathbb R^3$,
+\[
+\max_{\substack{1\leq i\leq3\\1\leq j\leq 5}}
+|\langle e_i,q_j\rangle|
+\geq
+\frac{\sqrt2}{3+\sqrt5-2\sqrt3} = \frac{6\sqrt2-\sqrt6+4\sqrt{10}+3\sqrt{30}}{44}
+\approx0.798.
+\]
+\end{lemma}
+
+\begin{theorem}
+\label{thm:pentagonsizes}
+The largest possible side length of a regular pentagon inscribed in a unit cube is $s = \frac{\sqrt2+\sqrt6+\sqrt{10}-\sqrt{30}}{2} \approx 0.774$.%0.7743776951$.
+\end{theorem}
+
+\begin{proof}
+Let an inscribed regular pentagon have side length $s$. Its diagonals have length
+\[
+\varphi s.
+\]
+The five unoriented diagonal directions are separated successively by $36^\circ$. Moreover, every side of the pentagon is parallel to one of its diagonals.
+
+Let $q_1,\ldots,q_5$ be unit vectors in these five directions. The range of the $i$th coordinate among the five vertices is
+\[
+\varphi s\max_{1\leq j\leq 5}
+|\langle e_i,q_j\rangle|.
+\]
+Since the pentagon lies in a unit cube, every coordinate range is at most $1$. Lemma~\ref{lem:decagonwidth} therefore gives
+\[
+\varphi s
+\frac{\sqrt2}{3+\sqrt5-2\sqrt3}
+\leq1.
+\]
+Thus,
+\[
+s
+\leq
+\frac{3+\sqrt5-2\sqrt3}{\sqrt2\,\varphi}
+=
+\frac{1+\sqrt3+\sqrt5-\sqrt{15}}{\sqrt2}.
+\]
+Our examples show that the equality is possible and the whole range is attainable.
+\end{proof}
+
+
+
+
+\section{The Last Heptagon}
+\label{sec:last-heptagon}
+
+Now we look at a regular heptagon inscribed in a hexagonal cross-section. A regular heptagon cannot be inscribed in a regular hexagon; see \cite{DilworthMane}. Moreover, it can't be inscribed in a hexagon with a 3-fold symmetry and all angles of $120^\circ$, as shown in Appendix~\ref{app:heptagon-threefold}. So, there is no straightforward way to find such an inscription in the cube.
+
+But a regular heptagon can fit into many hexagons with opposite sides being parallel. We can choose one parallel pair so that one side of the heptagon lies on the hexagon side in that pair. After that, for each other pair of opposite sides, we can pick a direction and fit the heptagon into it. Clearly, there are many ways to do it. Now we can add an additional request that the hexagon shares a vertical line of symmetry with the heptagon. This way, we have a one-parameter family of hexagons. Each hexagon is a clipped rhombus, with two opposite vertices cut off by parallel lines. Can we find a family of such rhombuses in a cube?
+
+Yes---provided we temporarily remove the floor and ceiling from the cube! Extend the four cube walls indefinitely in both directions. We now have a square tube, and a suitably tilted plane cuts it in a rhombus.
+
+Here is how to put one of our rhombi into this tube. Its longer diagonal lies along the heptagon's symmetry axis. Scale the rhombus so that the shorter diagonal has length $\sqrt2$, and keep this diagonal horizontal; see the left panel in Figure~\ref{fig:heptagon-rhombus-to-tube}. Now tilt the rhombus until the shadow of its longer diagonal on the floor also has length $\sqrt2$. The shadow of the rhombus is then a unit square. Align this square with the floor of the cube. The rhombus is now a cross-section of our square tube, and the four heptagon vertices on its sloping sides touch the four walls, as seen in the middle panel in Figure~\ref{fig:heptagon-rhombus-to-tube}. The right panel shows the view from above.
+
+\begin{figure}[ht!]
+\centering
+\begingroup
+% The parameter t is the tangent of half the acute angle of the rhombus.
+% The heptagon has circumradius 1 before scaling. The horizontal supporting
+% lines are v=-cos(pi/7) and v=1. The four sloping lines are
+% |u|+t*v=A and |u|-t*v=B. Their short diagonal has length A+B.
+% Scaling by sqrt(2)/(A+B) makes its shadow a unit square.
+% All trigonometric arguments below are in degrees.
+\newcommand{\heprhombusparameters}[1]{%
+  \pgfmathsetmacro{\hepT}{#1}
+  \pgfmathsetmacro{\hepC}{cos(180/7)}
+  \pgfmathsetmacro{\hepA}{sin(360/7)+\hepT*cos(360/7)}
+  \pgfmathsetmacro{\hepB}{sin(540/7)+\hepT*cos(540/7)}
+  \pgfmathsetmacro{\hepW}{(\hepA+\hepB)/2}
+  \pgfmathsetmacro{\hepV}{(\hepA-\hepB)/(2*\hepT)}
+  \pgfmathsetmacro{\hepScale}{sqrt(2)/(\hepA+\hepB)}
+  \pgfmathsetmacro{\hepRise}{sqrt(1-\hepT*\hepT)}
+  \pgfmathsetmacro{\hepHeight}{\hepScale*\hepRise*(1+\hepC)}
+}
+% A point of the rhombus plane, expressed in 2-D orthonormal coordinates.
+% The short diagonal is horizontal and the rhombus center is at the origin.
+\newcommand{\heppointflat}[3]{%
+  \coordinate (#1) at
+    ({\hepScale*(#2)},{\hepScale*((#3)-\hepV)});
+}
+% The same point, tilted into the square tube 0<=x,y<=1.
+% The floor is z=0; the heptagon's top vertex has height hepHeight.
+\newcommand{\heppointspace}[3]{%
+  \coordinate (#1) at
+    ({(\hepB+(#2)+\hepT*(#3))/(\hepA+\hepB)},
+     {(\hepB-(#2)+\hepT*(#3))/(\hepA+\hepB)},
+     {\hepScale*\hepRise*((#3)+\hepC)});
+}
+% Orthogonal projection of the same point onto a horizontal plane.
+\newcommand{\heppointshadow}[4]{%
+  \coordinate (#1) at
+    ({(\hepB+(#2)+\hepT*(#3))/(\hepA+\hepB)},
+     {(\hepB-(#2)+\hepT*(#3))/(\hepA+\hepB)},#4);
+}
+% Define a rhombus, its clipped hexagon, and the regular heptagon.
+% The argument is a coordinate-making command with three arguments.
+\newcommand{\hepallpoints}[1]{%
+  #1{Rbottom}{0}{-\hepB/\hepT}
+  #1{Rright}{\hepW}{\hepV}
+  #1{Rtop}{0}{\hepA/\hepT}
+  #1{Rleft}{-\hepW}{\hepV}
+  #1{H1}{\hepB-\hepT*\hepC}{-\hepC}
+  #1{H2}{\hepW}{\hepV}
+  #1{H3}{\hepA-\hepT}{1}
+  #1{H4}{-\hepA+\hepT}{1}
+  #1{H5}{-\hepW}{\hepV}
+  #1{H6}{-\hepB+\hepT*\hepC}{-\hepC}
+  \foreach \j in {0,...,6}{%
+    \pgfmathsetmacro{\hepAngle}{-90-180/7+360*\j/7}
+    #1{P\j}{cos(\hepAngle)}{sin(\hepAngle)}
+  }
+}
+\def\heprhombuspath{(Rbottom)--(Rright)--(Rtop)--(Rleft)--cycle}
+\def\hephexagonpath{(H1)--(H2)--(H3)--(H4)--(H5)--(H6)--cycle}
+\def\heppolygonpath{(P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle}
+% Standard palette and line weights match the accompanying paper.
+\tikzset{
+  hep frame/.style={gray!72,line width=.45pt},
+  hep extension/.style={gray!65,densely dashed,line width=.55pt},
+  hep axis/.style={gray!60,densely dashed,line width=.4pt},
+  hep polygon/.style={black,line width=1.05pt},
+  hep panel label/.style={font=\small,align=center,anchor=north}
+}
+\begin{tikzpicture}[line cap=round,line join=round]
+% --------------------------------------------------------------------
+% (a) The clipped rhombus, viewed in its own plane.
+% Its acute angle is the one that eventually gives a cube.
+% t=0.5587874249468541 solves hepHeight=1.
+% --------------------------------------------------------------------
+\begin{scope}[xshift=-4.25cm]
+  \heprhombusparameters{0.5587874249468541}
+  \begin{scope}[scale=1.73]
+    \hepallpoints{\heppointflat}
+    \fill[orange!28,fill opacity=.18] \heprhombuspath;
+    \fill[orange!55,fill opacity=.34] \hephexagonpath;
+    \fill[black!16,fill opacity=.60] \heppolygonpath;
+    \draw[hep extension] \heprhombuspath;
+    \draw[hep axis] (Rbottom)--(Rtop);
+    \draw[hep axis] (Rleft)--(Rright);
+    \draw[orange!78!black,line width=.85pt] \hephexagonpath;
+    \draw[hep polygon] \heppolygonpath;
+    \foreach \j in {0,...,6}
+      \fill[black] (P\j) circle (.65pt);
+    \node[font=\small,fill=white,inner sep=1pt] at (0,0) {$\sqrt2$};
+    % Indicate the acute angle at the removed top corner.
+    \pgfmathsetmacro{\hepHalfAngle}{atan(\hepT)}
+    \draw[gray!75,line width=.45pt]
+      ($(Rtop)+({-90-\hepHalfAngle}:.28)$)
+      arc[start angle={-90-\hepHalfAngle},
+          end angle={-90+\hepHalfAngle},radius=.28];
+    %\node[font=\small,inner sep=1pt] at ($(Rtop)+(0,-.39)$) {$\theta$};
+  \end{scope}
+%  \node[hep panel label] at (0,-2.45)
+%    {(a) A clipped rhombus};
+\end{scope}
+% --------------------------------------------------------------------
+% (b) The same rhombus, tilted into a square tube.
+% The orange polygon is the part between the future floor and ceiling.
+% The square drawn below is the full rhombus's orthogonal shadow.
+% --------------------------------------------------------------------
+\begin{scope}
+  \heprhombusparameters{0.5587874249468541}
+  \tdplotsetmaincoords{70}{305}
+  \begin{scope}[tdplot_main_coords,scale=1.58,
+                shift={(-.5,-.5,-.40)}]
+    \hepallpoints{\heppointspace}
+    % A horizontal screen under the full rhombus.
+    \def\hepScreen{-0.83}
+    \def\hepTubeTop{1.66}
+    \fill[orange!18,fill opacity=.55]
+      (0,0,\hepScreen)--(1,0,\hepScreen)--(1,1,\hepScreen)--
+      (0,1,\hepScreen)--cycle;
+    \draw[hep frame]
+      (0,0,\hepScreen)--(1,0,\hepScreen)--(1,1,\hepScreen)--
+      (0,1,\hepScreen)--cycle;
+    % Vertical lines are the four edges of the square tube;
+    % they also carry the rhombus corners to the square's corners.
+    \foreach \xx/\yy in {0/0,1/0,1/1,0/1}
+      \draw[hep extension]
+        (\xx,\yy,\hepScreen)--(\xx,\yy,\hepTubeTop);
+    \draw[gray!50,densely dashed,line width=.40pt]
+      (0,0,\hepTubeTop)--(1,0,\hepTubeTop)--
+      (1,1,\hepTubeTop)--(0,1,\hepTubeTop)--cycle;
+    \fill[orange!25,fill opacity=.16] \heprhombuspath;
+    \fill[orange!55,fill opacity=.34] \hephexagonpath;
+    \fill[black!16,fill opacity=.60] \heppolygonpath;
+    \draw[orange!60!black,densely dashed,line width=.65pt] \heprhombuspath;
+    \draw[orange!78!black,line width=.85pt] \hephexagonpath;
+    \draw[hep polygon] \heppolygonpath;
+    \foreach \j in {0,...,6}
+      \fill[black] (P\j) circle (.65pt);
+    \draw[hep axis] (Rleft)--(Rright);
+    \foreach \point in {Rbottom,Rright,Rtop,Rleft}
+      \fill[orange!75!black] (\point) circle (.55pt);
+  \end{scope}
+%  \node[hep panel label] at (0,-2.45)
+%    {(b) In a square tube};
+\end{scope}
+% --------------------------------------------------------------------
+% (c) The orthogonal shadow, viewed from directly above.
+% It is important that this is the projection, NOT a regular heptagon.
+% --------------------------------------------------------------------
+\begin{scope}[xshift=4.25cm]
+  \heprhombusparameters{0.5587874249468541}
+  \begin{scope}[x={(2.7cm,0cm)},y={(0cm,2.7cm)},z={(0cm,0cm)},
+                shift={(-.5,-.5,0)}]
+    \newcommand{\hepshadowonzero}[3]{\heppointshadow{#1}{#2}{#3}{0}}
+    \hepallpoints{\hepshadowonzero}
+    \fill[orange!18,fill opacity=.55] (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+    \fill[orange!55,fill opacity=.34] \hephexagonpath;
+    \fill[black!16,fill opacity=.60] \heppolygonpath;
+    \draw[hep axis] (0,0)--(1,1) (1,0)--(0,1);
+    \draw[gray!75,line width=.80pt] (0,0)--(1,0)--(1,1)--(0,1)--cycle;
+    \draw[orange!78!black,line width=.85pt] \hephexagonpath;
+    \draw[hep polygon] \heppolygonpath;
+    \foreach \j in {0,...,6}
+      \fill[black] (P\j) circle (.014);
+    \node[font=\small,anchor=north] at (.5,-.065) {$1$};
+    \node[font=\small,anchor=west] at (1.055,.5) {$1$};
+  \end{scope}
+%  \node[hep panel label] at (0,-2.45)
+%    {(c) The square shadow};
+\end{scope}
+\end{tikzpicture}
+\endgroup
+\caption{A clipped rhombus and its square shadow.}
+\label{fig:heptagon-rhombus-to-tube}
+\end{figure}
+
+The walls are taken care of. What about the floor and ceiling? Slide the picture vertically until the heptagon's bottom side rests on the floor, and place a ceiling through its top vertex. We have inscribed our heptagon in a box with a unit square base. The only question is whether this box has height $1$.
+
+We can answer that question by changing the shape of the rhombus. Start with a rhombus whose acute angles are $60^\circ$, so that the clipped hexagon has all angles equal to $120^\circ$. The resulting box is slightly too short and is shown on the left panel in Figure~\ref{fig:heptagon-square-boxes}. To see why, recall that a regular heptagon is narrowest between a side and the opposite vertex. Its width between the horizontal supporting lines is therefore smaller than its width between either pair of sloping supporting lines. At this particular tilt, the three pairs of face planes are equally inclined to the cutting plane. Thus, the unequal widths make the box's height smaller than its width.
+
+Now make the rhombus sharper, keeping its four sloping sides through the same four heptagon vertices. Continue until its two upper sides lie along two sides of the heptagon. The acute angle of the rhombus is now $180^\circ/7$, and we recognize the two extended sides from our earlier four-face construction.
+
+This time the box is too tall, as seen on the right panel in Figure~\ref{fig:heptagon-square-boxes}. Indeed, the four-face heptagon already stretches from the floor to the ceiling of a unit cube, but it touches only two adjacent walls. Enlarge it about the corner where those walls meet the floor. Its two outer vertices eventually reach the two unused walls simultaneously. We have then obtained the four wall contacts required by the rhombus, but the enlargement has made the heptagon taller than the cube.
+
+Between these two rhombi, all four sloping lines remain supporting lines through the required vertices, and the height of the box changes continuously. It starts below $1$ and ends above $1$. Somewhere in between, the box must be a cube. Uniqueness within this family follows from the strict monotonicity of the height function in Appendix~\ref{app:heptagons}, Case~III; see equation~\eqref{eq:app-heptagon-height}.
+
+At that moment, the floor contains one side of the heptagon, the ceiling contains its opposite vertex, and each of the four walls contains one of the remaining vertices. The complete cross-section is the desired hexagon. This gives the six-face heptagon in Figure~\ref{fig:heptagon-square-boxes}, with side length
+\[
+s_6\approx 0.550.%0.550441.
+\]
+
+\begin{figure}[ht!]
+\centering
+\begingroup
+% The parameter t is the tangent of half the acute angle of the rhombus.
+% The heptagon has circumradius 1 before scaling. The horizontal supporting
+% lines are v=-cos(pi/7) and v=1. The four sloping lines are
+% |u|+t*v=A and |u|-t*v=B. Their short diagonal has length A+B.
+% Scaling by sqrt(2)/(A+B) makes its shadow a unit square.
+% All trigonometric arguments below are in degrees.
+\newcommand{\heprhombusparameters}[1]{%
+  \pgfmathsetmacro{\hepT}{#1}
+  \pgfmathsetmacro{\hepC}{cos(180/7)}
+  \pgfmathsetmacro{\hepA}{sin(360/7)+\hepT*cos(360/7)}
+  \pgfmathsetmacro{\hepB}{sin(540/7)+\hepT*cos(540/7)}
+  \pgfmathsetmacro{\hepW}{(\hepA+\hepB)/2}
+  \pgfmathsetmacro{\hepV}{(\hepA-\hepB)/(2*\hepT)}
+  \pgfmathsetmacro{\hepScale}{sqrt(2)/(\hepA+\hepB)}
+  \pgfmathsetmacro{\hepRise}{sqrt(1-\hepT*\hepT)}
+  \pgfmathsetmacro{\hepHeight}{\hepScale*\hepRise*(1+\hepC)}
+}
+% A point of the rhombus plane, expressed in 2-D orthonormal coordinates.
+% The short diagonal is horizontal and the rhombus center is at the origin.
+\newcommand{\heppointflat}[3]{%
+  \coordinate (#1) at
+    ({\hepScale*(#2)},{\hepScale*((#3)-\hepV)});
+}
+% The same point, tilted into the square tube 0<=x,y<=1.
+% The floor is z=0; the heptagon's top vertex has height hepHeight.
+\newcommand{\heppointspace}[3]{%
+  \coordinate (#1) at
+    ({(\hepB+(#2)+\hepT*(#3))/(\hepA+\hepB)},
+     {(\hepB-(#2)+\hepT*(#3))/(\hepA+\hepB)},
+     {\hepScale*\hepRise*((#3)+\hepC)});
+}
+% Orthogonal projection of the same point onto a horizontal plane.
+\newcommand{\heppointshadow}[4]{%
+  \coordinate (#1) at
+    ({(\hepB+(#2)+\hepT*(#3))/(\hepA+\hepB)},
+     {(\hepB-(#2)+\hepT*(#3))/(\hepA+\hepB)},#4);
+}
+% Define a rhombus, its clipped hexagon, and the regular heptagon.
+% The argument is a coordinate-making command with three arguments.
+\newcommand{\hepallpoints}[1]{%
+  #1{Rbottom}{0}{-\hepB/\hepT}
+  #1{Rright}{\hepW}{\hepV}
+  #1{Rtop}{0}{\hepA/\hepT}
+  #1{Rleft}{-\hepW}{\hepV}
+  #1{H1}{\hepB-\hepT*\hepC}{-\hepC}
+  #1{H2}{\hepW}{\hepV}
+  #1{H3}{\hepA-\hepT}{1}
+  #1{H4}{-\hepA+\hepT}{1}
+  #1{H5}{-\hepW}{\hepV}
+  #1{H6}{-\hepB+\hepT*\hepC}{-\hepC}
+  \foreach \j in {0,...,6}{%
+    \pgfmathsetmacro{\hepAngle}{-90-180/7+360*\j/7}
+    #1{P\j}{cos(\hepAngle)}{sin(\hepAngle)}
+  }
+}
+\def\heprhombuspath{(Rbottom)--(Rright)--(Rtop)--(Rleft)--cycle}
+\def\hephexagonpath{(H1)--(H2)--(H3)--(H4)--(H5)--(H6)--cycle}
+\def\heppolygonpath{(P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--cycle}
+% Standard palette and line weights match the accompanying paper.
+\tikzset{
+  hep frame/.style={gray!72,line width=.45pt},
+  hep extension/.style={gray!65,densely dashed,line width=.55pt},
+  hep axis/.style={gray!60,densely dashed,line width=.4pt},
+  hep polygon/.style={black,line width=1.05pt},
+  hep panel label/.style={font=\small,align=center,anchor=north}
+}
+% Every box has the same unit square base, camera, and drawing scale.
+\tdplotsetmaincoords{70}{305}
+\newcommand{\hepsquareboxpanel}[2]{%
+  \heprhombusparameters{#1}
+  \hepallpoints{\heppointspace}
+  \coordinate (O) at (0,0,0);
+  \coordinate (X) at (1,0,0);
+  \coordinate (Y) at (0,1,0);
+  \coordinate (XY) at (1,1,0);
+  \coordinate (Z) at (0,0,\hepHeight);
+  \coordinate (XZ) at (1,0,\hepHeight);
+  \coordinate (YZ) at (0,1,\hepHeight);
+  \coordinate (XYZ) at (1,1,\hepHeight);
+  \fill[#2!35,fill opacity=.34] \hephexagonpath;
+  \fill[black!16,fill opacity=.60] \heppolygonpath;
+  \draw[hep frame]
+    (O)--(X)--(XY)--(Y)--cycle
+    (Z)--(XZ)--(XYZ)--(YZ)--cycle
+    (O)--(Z) (X)--(XZ) (Y)--(YZ) (XY)--(XYZ);
+  % Reference ceiling of a unit cube. In the middle panel it coincides
+  % with the actual ceiling, so only the solid ceiling is drawn.
+  \pgfmathsetmacro{\hepHeightError}{abs(\hepHeight-1)}
+  \ifdim\hepHeightError pt>.0001pt
+    \draw[gray!70,dash pattern=on 2.5pt off 1.4pt,line width=.50pt]
+      (0,0,1)--(1,0,1)--(1,1,1)--(0,1,1)--cycle;
+    \foreach \xx/\yy in {0/0,1/0,1/1,0/1}
+      \draw[gray!65,densely dashed,line width=.4pt]
+        (\xx,\yy,\hepHeight)--(\xx,\yy,1);
+  \fi
+  \draw[#2!65!black,line width=.85pt] \hephexagonpath;
+  \draw[hep polygon] \heppolygonpath;
+  \foreach \j in {0,...,6}
+    \fill[black] (P\j) circle (.55pt);
+}
+\begin{tikzpicture}[line cap=round,line join=round]
+\begin{scope}[xshift=-4.35cm]
+  \begin{scope}[tdplot_main_coords,scale=2.42,
+                shift={(-.5,-.5,-.55)}]
+    \hepsquareboxpanel{1/sqrt(3)}{blue}
+  \end{scope}
+%  \node[hep panel label] at (0,-2.10)
+%    {(a) Too short\\$\theta=60^\circ$, $h\approx0.978$};
+\end{scope}
+\begin{scope}
+  \begin{scope}[tdplot_main_coords,scale=2.42,
+                shift={(-.5,-.5,-.55)}]
+    \hepsquareboxpanel{0.5587874249468541}{orange}
+  \end{scope}
+%  \node[hep panel label] at (0,-2.10)
+%    {(b) A cube\\$\theta\approx58.392^\circ$, $h=1$};
+\end{scope}
+\begin{scope}[xshift=4.35cm]
+  \begin{scope}[tdplot_main_coords,scale=2.42,
+                shift={(-.5,-.5,-.55)}]
+    \hepsquareboxpanel{tan(90/7)}{green}
+  \end{scope}
+%  \node[hep panel label] at (0,-2.10)
+%    {(c) Too tall\\$\theta=180^\circ/7$, $h\approx1.342$};
+\end{scope}
+\end{tikzpicture}
+\endgroup
+\caption{Finding a cube between two boxes.}
+\label{fig:heptagon-square-boxes}
+\end{figure}
+
+We already found two different inscribed heptagons in Section~\ref{sec:triangle-inscription-almost}. They corresponded to quadrilateral and pentagonal cross-sections. Here, we found an inscribed heptagon corresponding to a hexagonal cross-section.
+
+The heptagon case is unexpectedly rigid. For triangles, squares, pentagons, and hexagons, the possible side lengths fill an interval. For heptagons, this is no longer true: up to congruence, only three regular heptagons can be inscribed in a unit cube. The proof of the classification and the exact side-length calculations are given in Appendix~\ref{app:heptagons}.
+
+\begin{theorem}
+\label{thm:heptagon-classification}
+    There are three possible side lengths for a regular heptagon inscribed in the unit cube:
+    \[
+\begin{aligned}
+\sqrt{\frac{2}{\cos(\pi/7)}-2}
+& \approx 0.469,\\%0.4688630166
+\frac{2\sin(\pi/7)\sqrt{1+\cos(3\pi/7)}}
+{1+\cos(\pi/7)}
+& \approx 0.505,\\%0.5047269767
+2\sqrt2\,b\sin\alpha & \approx 0.550,%0.5504412566
+\end{aligned}
+\]
+where $\alpha=\pi/7$, $c=\cos\alpha$, and
+\[b = \frac{
+c\cos(\alpha/2) - \sqrt{c^2\cos^2(\alpha/2) - \frac12(1+c)\cos(2\alpha)(2-c)
+}}{(1+c)\cos(2\alpha)}.\]
+\end{theorem}
+
+
+
+
+\section{Another Octagon}
+\label{sec:another-octagon}
+
+Doubling a square cross-section gives a regular octagon with side length $\sqrt2-1\approx0.414$.  This does produce an octagon, but it is not the only possibility. Our first inscribed octagon has a square as a cross-section. Is there anything else out there?
+
+The cross-section corresponding to an octagon can go through four, five, or six faces. We start with four faces. Each face must contain exactly two vertices, and the four resulting octagon edges are pairwise disjoint. Hence, they alternate around the octagon, and their supporting lines form a square. We know that the only cross-section square has a side length of $1$. So, this construction gives only one possible octagon side length.
+
+A cross-section with five faces is impossible. By truncating a square, one can form a pentagon that circumscribes an octagon. The pentagon in Figure \ref{fig:truncatedSquare} is one extreme example of this class of pentagons. However, it is also easy to verify that this family of pentagonal cross-sections cannot be formed on a cube since the edges from the original square must be a perpendicular cross section of the cube, and the edge corresponding to the truncation would necessitate an additional (non-existent) face as support.
+\begin{figure}[ht!]
+\centering
+\begin{tikzpicture}[line cap=round,line join=round]
+  % -----------------------------------------------------------
+  % Exact square with its bottom vertex truncated.
+  % The underlying square has vertices (0,R), (R,0), (0,-R),
+  % and (-R,0), so all sides are equal and adjacent sides are
+  % perpendicular. The bottom corner is clipped horizontally.
+  % -----------------------------------------------------------
+  \def\squareR{2.4}
+  \pgfmathsetmacro{\cutX}{\squareR/(2+sqrt(2))}
+  \pgfmathsetmacro{\cutY}{\squareR/sqrt(2)}
+
+  \coordinate (T)      at (0,\squareR);
+  \coordinate (Rgt)    at (\squareR,0);
+  \coordinate (Cright) at (\cutX,-\cutY);
+  \coordinate (Cleft)  at (-\cutX,-\cutY);
+  \coordinate (L)      at (-\squareR,0);
+
+  % -----------------------------------------------------------
+  % Regular octagon exactly inscribed in the truncated square.
+  % Scale 1 makes four diagonal edges and the bottom edge of the
+  % octagon coincide exactly with the corresponding outer edges.
+  % -----------------------------------------------------------
+  \def\octscale{1.0}
+  \pgfmathsetmacro{\octX}{\octscale*\cutX}
+  \pgfmathsetmacro{\octY}{\octscale*\cutY}
+
+  \coordinate (P1) at (-\octX, \octY);
+  \coordinate (P2) at ( \octX, \octY);
+  \coordinate (P3) at ( \octY, \octX);
+  \coordinate (P4) at ( \octY,-\octX);
+  \coordinate (P5) at ( \octX,-\octY);
+  \coordinate (P6) at (-\octX,-\octY);
+  \coordinate (P7) at (-\octY,-\octX);
+  \coordinate (P8) at (-\octY, \octX);
+
+  % Fills: colored outer cross-section, then darkened inner octagon.
+  \fill[blue!35,fill opacity=.34]
+    (T)--(Rgt)--(Cright)--(Cleft)--(L)--cycle;
+  \fill[black!16,fill opacity=.60]
+    (P1)--(P2)--(P3)--(P4)--(P5)--(P6)--(P7)--(P8)--cycle;
+
+  % Outlines in the style of the supplied example.
+  \draw[blue!70!black,line width=.85pt]
+    (T)--(Rgt)--(Cright)--(Cleft)--(L)--cycle;
+  \draw[black,line width=1.05pt]
+    (P1)--(P2)--(P3)--(P4)--(P5)--(P6)--(P7)--(P8)--cycle;
+
+  % Outer pentagon vertices (gray), as in the example's outer vertices.
+  \foreach \V in {T,Rgt,Cright,Cleft,L}
+    \fill[gray!75] (\V) circle (.9pt);
+
+  % Octagon vertices (black). These are drawn last so the two shared
+  % bottom vertices remain clearly marked as octagon vertices.
+  \foreach \P in {P1,P2,P3,P4,P5,P6,P7,P8}
+    \fill[black] (\P) circle (.9pt);
+
+\end{tikzpicture}
+\caption{A truncated square containing an inscribed regular octagon.}
+\label{fig:truncatedSquare}
+\end{figure}
+We now look for an octagon whose vertices meet all six cube faces. Such an octagon has its center at the cube's center, since it is centrally symmetric and meets both faces in each opposite pair. Appendix~\ref{app:octagons} treats all contact patterns and proves that the two constructions exhaust the possible side lengths.
+
+A regular octagon cannot be inscribed in a regular hexagon: this follows immediately from the complete classification of regular polygons inscribed in regular polygons due to Dilworth and Mane~\cite{DilworthMane}. So we need to find another one. We again let the cutting plane tilt, keeping the polygon's center at the center of the cube.
+
+Imagine the cube as a box with a floor, a ceiling, and four walls. Begin with a vertical plane through a diagonal of the floor. Its cross-section is a rectangle of width $\sqrt2$ and height $1$. Place a regular octagon at its center, with one horizontal side on the floor and the opposite side on the ceiling, as seen in the first panel in Figure~\ref{fig:octagon-tilts}. The other four vertices lie strictly inside the cube, so this is not yet an inscribed octagon.
+
+Use the horizontal middle line of the rectangle as a hinge. This line joins the midpoints of two opposite vertical edges of the cube. Tilt the cutting plane away from the vertical, keeping the octagon centered and its highest and lowest sides horizontal. Enlarge the octagon just enough to keep these two sides on the ceiling and the floor. As the plane tilts, the distance between the floor and the ceiling, measured within the plane, increases, and the octagon grows, as can be seen in the second panel in Figure~\ref{fig:octagon-tilts}.
+
+\begin{figure}[ht!]
+\centering
+\begingroup
+% The same camera and scale are used for every cube.
+\tdplotsetmaincoords{68}{25}
+% #1 = k = tan(theta)/sqrt(2).
+% #2 = cross-section color.
+% #3 = 0 before wall contact, 1 at wall contact, 2 at extreme tilt.
+% Cutting plane: x-y+2*k*(z-1/2)=0.
+% Fixed hinge: (0,0,1/2)--(1,1,1/2).
+\newcommand{\octagontiltpanel}[3]{%
+  \pgfmathsetmacro{\octK}{#1}
+  \pgfmathsetmacro{\octC}{cos(22.5)}
+  \pgfmathsetmacro{\octR}{sqrt(1+2*\octK*\octK)/(2*\octC)}
+  % Unit cube.
+  \coordinate (O)   at (0,0,0);
+  \coordinate (X)   at (1,0,0);
+  \coordinate (Y)   at (0,1,0);
+  \coordinate (Z)   at (0,0,1);
+  \coordinate (XY)  at (1,1,0);
+  \coordinate (XZ)  at (1,0,1);
+  \coordinate (YZ)  at (0,1,1);
+  \coordinate (XYZ) at (1,1,1);
+  \coordinate (T1)  at (0,0,.5);
+  \coordinate (T4)  at (1,1,.5);
+  % Complete cross-section: rectangle, hexagon, or rhombus.
+  \ifdim\octK pt=0pt
+    \def\octsectionpath{(O)--(XY)--(XYZ)--(Z)--cycle}
+  \else
+    \ifdim\octK pt=1pt
+      % At k=1, the plane contains the body diagonal X--YZ.
+      \def\octsectionpath{(T1)--(X)--(T4)--(YZ)--cycle}
+    \else
+      \coordinate (T2) at (\octK,0,0);
+      \coordinate (T3) at (1,{1-\octK},0);
+      \coordinate (T5) at ({1-\octK},1,1);
+      \coordinate (T6) at (0,\octK,1);
+      \def\octsectionpath{%
+        (T1)--(T2)--(T3)--(T4)--(T5)--(T6)--cycle}
+    \fi
+  \fi
+  % Regular octagon centered at (1/2,1/2,1/2).
+  % Its bottom and top sides lie in the planes z=0 and z=1.
+  % At extreme tilt, these sides extend beyond the cube faces.
+  \foreach \j in {0,...,7} {
+    \pgfmathsetmacro{\octAngle}{157.5+45*\j}
+    \pgfmathsetmacro{\octU}{\octR*cos(\octAngle)/sqrt(2)}
+    \pgfmathsetmacro{\octV}{sin(\octAngle)/(2*\octC)}
+    \coordinate (Q\j) at
+      ({.5+\octU-\octK*\octV},
+       {.5+\octU+\octK*\octV},
+       {.5+\octV});
+  }
+  \def\octpolygonpath{%
+    (Q0)--(Q1)--(Q2)--(Q3)--(Q4)--(Q5)--(Q6)--(Q7)--cycle}
+  % Translucent cross-section and octagon.
+  \fill[#2!35,fill opacity=.40] \octsectionpath;
+  \fill[black!14,fill opacity=.60] \octpolygonpath;
+  % Light wireframe cube.
+  \draw[gray!72,line width=.45pt]
+    (O)--(X)--(XY)--(Y)--cycle
+    (Z)--(XZ)--(XYZ)--(YZ)--cycle
+    (O)--(Z) (X)--(XZ) (Y)--(YZ) (XY)--(XYZ);
+  % Fixed hinge and cross-section boundary.
+  \draw[gray!70,densely dashed,line width=.45pt] (T1)--(T4);
+  \draw[#2!72!black,line width=.85pt] \octsectionpath;
+  % Body diagonal in the extreme-tilt panel.
+  \ifnum#3=2\relax
+    \draw[black,dash dot,line width=.75pt] (X)--(YZ);
+  \fi
+  \draw[black,line width=1.05pt] \octpolygonpath;
+  % Filled dots mark octagon vertices on the cube's boundary.
+  \ifnum#3=2\relax
+    % At extreme tilt, all eight octagon vertices are outside.
+    \foreach \j in {0,...,7}
+      \draw[black,fill=white,line width=.60pt]
+        (Q\j) circle (.65pt);
+  \else
+    \foreach \j in {2,3,6,7}
+      \fill[black] (Q\j) circle (.55pt);
+    \foreach \j in {0,1,4,5} {
+      \ifnum#3=1\relax
+        \fill[black] (Q\j) circle (.55pt);
+      \else
+        \draw[black,fill=white,line width=.60pt]
+          (Q\j) circle (.65pt);
+      \fi
+    }
+  \fi
+}
+\begin{tikzpicture}[line cap=round,line join=round]
+
+% Top left: vertical diagonal rectangle.
+\begin{scope}[xshift=-3cm,yshift=2.85cm]
+  \begin{scope}[tdplot_main_coords,scale=2.7,
+                shift={(-.5,-.5,-.5)}]
+    \octagontiltpanel{0}{blue}{0}
+  \end{scope}
+%  \node[font=\small,align=center,anchor=north] at (0,-2.30)
+%    {(a) Vertical start\\
+%     $\theta=0^\circ$; not inscribed};
+\end{scope}
+% Top right: intermediate tilt.
+\begin{scope}[xshift=3cm,yshift=2.85cm]
+  \begin{scope}[tdplot_main_coords,scale=2.7,
+                shift={(-.5,-.5,-.5)}]
+    \octagontiltpanel{tan(20)/sqrt(2)}{green}{0}
+  \end{scope}
+%  \node[font=\small,align=center,anchor=north] at (0,-2.30)
+%    {(b) Intermediate tilt\\
+%     $\theta=20^\circ$; not inscribed};
+\end{scope}
+% Bottom left: exact wall-contact position.
+% theta_* = atan((2*cos(22.5)-1)/sqrt(2)).
+\begin{scope}[xshift=-3cm,yshift=-2.85cm]
+  \begin{scope}[tdplot_main_coords,scale=2.7,
+                shift={(-.5,-.5,-.5)}]
+    \octagontiltpanel{cos(22.5)-.5}{orange}{1}
+  \end{scope}
+%  \node[font=\small,align=center,anchor=north] at (0,-2.30)
+%    {(c) Wall contact\\
+%     $\theta\approx30.94^\circ$; inscribed};
+\end{scope}
+% Bottom right: x-y+2z=1 contains the diagonal X--YZ.
+% Here k=1 and theta=atan(sqrt(2)).
+\begin{scope}[xshift=3cm,yshift=-2.85cm]
+  \begin{scope}[tdplot_main_coords,scale=2.7,
+                shift={(-.5,-.5,-.5)}]
+    \octagontiltpanel{1}{red}{2}
+  \end{scope}
+%  \node[font=\small,align=center,anchor=north] at (0,-2.30)
+%    {(d) Extreme tilt\\
+%     $\theta\approx54.74^\circ$; extends outside};
+\end{scope}
+\end{tikzpicture}
+\endgroup
+\caption{A family of regular octagons in planes tilted about the dashed horizontal hinge.}
+\label{fig:octagon-tilts}
+\end{figure}
+
+For comparison, continue tilting until the cutting plane contains a main diagonal of the cube. The cross-section in this case is a rhombus with diagonals $\sqrt3$ and $\sqrt2$. We can see in the last panel in Figure~\ref{fig:octagon-tilts} that all the vertices of the octagon are outside the cube.
+
+What happens in the middle? By symmetry, all the vertices that are not on the floor and ceiling cross the cube at the same time. We see that there should be an intermediate value when the octagon is inscribed in the cube shown in the third panel in Figure~\ref{fig:octagon-tilts}. The calculation in Appendix~\ref{app:octagons} gives the side length
+\[
+s_6=2\sin\frac{\pi}{8}
+\left(\cos\frac{\pi}{8}+\frac{\sqrt2}{2}-1\right)
+\approx0.483.
+\]
+Thus, tilting has given us a larger octagon than doubling a square. Figure~\ref{fig:two-octagon-classes} shows the two constructions. Appendix~\ref{app:octagons} proves that these constructions exhaust all possible side lengths, without assuming the symmetry of the six-face construction.
+
+
+
+\begin{theorem}
+    There are two possible side lengths for a regular octagon inscribed in the unit cube:
+        \[
+\begin{aligned}
+\sqrt2-1 & \approx 0.414\\%0.4142135624
+\frac{\sqrt2+\sqrt{2+\sqrt2} -3\sqrt{2-\sqrt2}}{2}  &\approx 0.483.%0.4829360166.
+\end{aligned}
+\]
+\end{theorem}
+
+Figure~\ref{fig:two-octagon-classes} shows representatives of the two classes.
+
+\begin{figure}[ht!]
+\centering
+\tdplotsetmaincoords{68}{122}
+\begin{tikzpicture}[line cap=round,line join=round]
+\newcommand{\octcube}{%
+  \coordinate (O)   at (0,0,0);
+  \coordinate (X)   at (1,0,0);
+  \coordinate (Y)   at (0,1,0);
+  \coordinate (Z)   at (0,0,1);
+  \coordinate (XY)  at (1,1,0);
+  \coordinate (XZ)  at (1,0,1);
+  \coordinate (YZ)  at (0,1,1);
+  \coordinate (XYZ) at (1,1,1);
+}
+\newcommand{\drawoctcube}{%
+  \draw[gray!72,line width=.45pt]
+    (O)--(X)--(XY)--(Y)--cycle
+    (Z)--(XZ)--(XYZ)--(YZ)--cycle
+    (O)--(Z) (X)--(XZ) (Y)--(YZ) (XY)--(XYZ);
+}
+% -----------------------------------------------------------
+% Four-face class
+% -----------------------------------------------------------
+\begin{scope}[xshift=-3.25cm]
+\begin{scope}[tdplot_main_coords,scale=2.7]
+\octcube
+\pgfmathsetmacro{\aa}{(2-sqrt(2))/2}
+\def\hh{0.42}
+\coordinate (S1) at (0,0,\hh);
+\coordinate (S2) at (1,0,\hh);
+\coordinate (S3) at (1,1,\hh);
+\coordinate (S4) at (0,1,\hh);
+\coordinate (P0) at (0,\aa,\hh);
+\coordinate (P1) at (0,{1-\aa},\hh);
+\coordinate (P2) at (\aa,1,\hh);
+\coordinate (P3) at ({1-\aa},1,\hh);
+\coordinate (P4) at (1,{1-\aa},\hh);
+\coordinate (P5) at (1,\aa,\hh);
+\coordinate (P6) at ({1-\aa},0,\hh);
+\coordinate (P7) at (\aa,0,\hh);
+\fill[blue!38,fill opacity=.34]
+  (S1)--(S2)--(S3)--(S4)--cycle;
+\fill[black!14,fill opacity=.60]
+  (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--(P7)--cycle;
+\drawoctcube
+\draw[blue!72!black,line width=.85pt]
+  (S1)--(S2)--(S3)--(S4)--cycle;
+\draw[black,line width=1.05pt]
+  (P0)--(P1)--(P2)--(P3)--(P4)--(P5)--(P6)--(P7)--cycle;
+\foreach \P in {P0,P1,P2,P3,P4,P5,P6,P7}
+  \fill[black] (\P) circle (.42pt);
+\end{scope}
+%\node[align=center,font=\small] at (0,-2.05)
+%  {four-face class\\$s_4=\sqrt2-1$};
+\end{scope}
+% -----------------------------------------------------------
+% Six-face class
+% -----------------------------------------------------------
+\begin{scope}[xshift=3.25cm]
+\begin{scope}[tdplot_main_coords,scale=2.7]
+\octcube
+\pgfmathsetmacro{\ss}{sin(22.5)}
+\pgfmathsetmacro{\cc}{cos(22.5)}
+\pgfmathsetmacro{\eta}{2*\cc-1}
+\pgfmathsetmacro{\alpha}{0.5+\ss-1/sqrt(2)}
+\pgfmathsetmacro{\beta}{sqrt(2)*\ss}
+% Complete hexagonal cross-section
+\coordinate (T1) at (0,0,.5);
+\coordinate (T2) at ({\eta/2},0,0);
+\coordinate (T3) at (1,{1-\eta/2},0);
+\coordinate (T4) at (1,1,.5);
+\coordinate (T5) at ({1-\eta/2},1,1);
+\coordinate (T6) at (0,{\eta/2},1);
+% Regular octagon
+\coordinate (Q0) at (0,\alpha,{1/sqrt(2)});
+\coordinate (Q1) at (\alpha,0,{1-1/sqrt(2)});
+\coordinate (Q2) at (\beta,{.5-\ss},0);
+\coordinate (Q3) at ({.5+\ss},{1-\beta},0);
+\coordinate (Q4) at (1,{1-\alpha},{1-1/sqrt(2)});
+\coordinate (Q5) at ({1-\alpha},1,{1/sqrt(2)});
+\coordinate (Q6) at ({1-\beta},{.5+\ss},1);
+\coordinate (Q7) at ({.5-\ss},\beta,1);
+\fill[orange!55,fill opacity=.34]
+  (T1)--(T2)--(T3)--(T4)--(T5)--(T6)--cycle;
+\fill[black!14,fill opacity=.60]
+  (Q0)--(Q1)--(Q2)--(Q3)--(Q4)--(Q5)--(Q6)--(Q7)--cycle;
+\drawoctcube
+\draw[orange!78!black,line width=.85pt]
+  (T1)--(T2)--(T3)--(T4)--(T5)--(T6)--cycle;
+\draw[black,line width=1.05pt]
+  (Q0)--(Q1)--(Q2)--(Q3)--(Q4)--(Q5)--(Q6)--(Q7)--cycle;
+\foreach \P in {Q0,Q1,Q2,Q3,Q4,Q5,Q6,Q7}
+  \fill[black] (\P) circle (.42pt);
+\end{scope}
+%\node[align=center,font=\small] at (0,-2.05)
+%  {six-face class\\$s_6\approx0.482936$};
+\end{scope}
+\end{tikzpicture}
+\caption{The two regular octagons inscribed in a unit cube.}
+\label{fig:two-octagon-classes}
+\end{figure}
+
+
+
+
+
+
+
+\section{On AI Usage and Writing this Paper}
+
+An initial draft of the paper, which contained a smaller set of results, was written by the authors. This initial seed was considerably expanded, and most calculations found in the current version were done by ChatGPT Pro. After AI assistance with technical proofs, we rewrote the paper, concentrating on geometric ideas, making the ideas here more accessible.
+
+\section{Acknowledgments}
+The authors thank Yogev Shpilman for helpful discussions.
+
+
+
+\begin{thebibliography}{}
+
+\bibitem{BorovikGardiner2019}
+A.~Borovik and T.~Gardiner,
+\emph{The Essence of Mathematics Through Elementary Problems},
+Open Book Publishers, Cambridge, UK, 2019.
+\url{https://doi.org/10.11647/OBP.0168}.
+
+\bibitem{PuzzleBook2026} I.~F.~David de Oliveira, T.~Khovanova, and Y.~Shpilman, {\em Mathematical Puzzles and Curiosities}, World Scientific, 2026.
+
+\bibitem{AMM12195problem}
+J.~DeVincentis, J.~Tilley, and S.~Wagon, ``Regular Polygons Inscribed in a Cube,'' Problem 12195, \emph{Amer. Math. Monthly} \textbf{127} (2020), no.~7, 659.
+
+\bibitem{AMM12195}
+J.~DeVincentis, J.~Tilley, and S.~Wagon,
+``Regular Polygons Inscribed in a Cube,'' Problem 12195, with a composite solution by E.~J.~Iona\c{s}cu and Y.~J.~Ionin, in \emph{Problems and Solutions}, \emph{Amer. Math. Monthly} \textbf{129} (2022), no.~3, 285--294, doi:10.1080/00029890.2022.2018241.
+
+\bibitem{DilworthMane}
+S.~J. Dilworth and S.~R. Mane, ``Inscribing a regular $m$-gon in a regular $n$-gon,'' \emph{Journal of Geometry} \textbf{97} (2010), 59--67, doi:10.1007/s00022-010-0043-1.
+
+\bibitem{Firsching}
+M.~Firsching, ``Computing maximal copies of polyhedra contained in a polyhedron,'' \emph{Experimental Mathematics} \textbf{24} (2015), no.~1, 98--105, doi:10.1080/10586458.2014.956374.
+
+\bibitem{FreeMathHelpPentagon}
+``Cross Section Length of a Pentagon,''
+\emph{Free Math Help Forum}, discussion begun May 21, 2019,
+\url{https://www.freemathhelp.com/forum/threads/cross-section-length-of-a-pentagon.116255/},
+accessed August 25, 2026.
+
+\bibitem{JerrardWetzel}
+R.~P.~Jerrard and J.~E.~Wetzel,
+``Prince Rupert's Rectangles,''
+\emph{Amer. Math. Monthly} \textbf{111} (2004), no.~1, 22--31.
+
+\end{thebibliography}
+
+
+{\scriptsize 
+T.~Khovanova, Department of Mathematics, MIT,
+77 Massachusetts Avenue,
+Cambridge, MA 02139, USA} \\
+{\footnotesize {\em Email:} {\tt tanyakh@mit.edu}\par}
+
+{\scriptsize 
+I.F.D.~Oliveira, Computer Science Department,
+University of Oldenburg,
+Oldenburg, D-26129, Germany} \\  {\footnotesize 
+}
+
+
+
+
+
+\clearpage
+\appendix
+\section{Expanded visual atlas}
+\label{app:atlas_expanded}
+
+This appendix expands Figure~\ref{fig:atlas} into a visual atlas of the
+constructions. It records representative members, vertex trajectories,
+side-length and area ranges, and exact or numerical vertex coordinates
+for the maximal and isolated solutions. In each continuous side-length
+family, the displayed samples lie at $5\%$, $35\%$, $70\%$, and $100\%$
+of the interval from its lower limit to its maximum; the unit-square
+sections instead illustrate changes of height at fixed size. The two
+pentagon families overlap in side length, and the hexagons obtained by
+doubling triangular sections form the initial part of the parallel
+hexagon family. The atlas has its own plate numbering, while the
+following appendix provides the calculations and classification proofs.
+
+\def\expandedatlasfile{atlas_expanded.pdf}
+
+
+
+\includepdf[
+  pages=-,
+  fitpaper=true,
+  pagecommand={\thispagestyle{empty}},
+  picturecommand={%
+    \setlength{\unitlength}{1bp}%
+    \put(420.945,15){\makebox(0,0){\normalfont\small\thepage}}%
+  }
+]{\expandedatlasfile}
+
+\clearpage
+\section{Calculations and classifications}
+\label{app:calculations}
+
+\subsection{The parallel square family}
+\label{app:parallel-square}
+
+Consider the points
+\[
+ Q_1=(1/4,0,0),\quad Q_2=(0,1,1/4),\quad
+ Q_3=(3/4,1,1),\quad Q_4=(1,0,3/4).
+\]
+Their consecutive edge vectors are $a,b,-a,-b$, where
+$a=(-1/4,1,1/4)$ and $b=(3/4,0,3/4)$.
+Since $a\cdot b=0$ and $|a|^2=|b|^2=9/8$, they form a square
+of side $3\sqrt2/4$, centered at $(1/2,1/2,1/2)$.
+
+For $Z=(0,0,1)$, the points $Z+t(Q_i-Z)$, $0<t\leq1$, stay in
+$[0,1]^3$ and on faces containing $Z$. Their side length is
+$3\sqrt2t/4$. For $t>1$, the first point has negative third
+coordinate. This proves the stated range for the family;
+the global upper bound is cited in the main text.
+
+\subsection{The parallel pentagon family}
+\label{app:parallel-pentagon}
+
+Put $\varphi=(1+\sqrt5)/2$, $q=\sqrt{2+\sqrt5}$,
+$a=2-\varphi$, and $b=\varphi/q$. The points
+\[
+\begin{aligned}
+ P_0&=(0,1/q,1/q),& P_1&=(a,b,0),& P_2&=(1,1/q,0),\\
+ P_3&=(1,0,1/q),& P_4&=(a,0,b)
+\end{aligned}
+\]
+lie in $[0,1]^3\cap\{x+q(y+z)=2\}$. Using
+$\varphi^2=\varphi+1$, we obtain, with indices modulo $5$,
+\[
+ |P_{j+1}-P_j|^2=2/q^2,\qquad
+ |P_{j+2}-P_j|^2=2\varphi^2/q^2.
+\]
+Thus they form a regular pentagon of side
+$\sqrt2/q=\sqrt{2\sqrt5-4}$. Each vertex has a zero coordinate,
+so the points $tP_j$, $0<t\leq1$, give inscribed pentagons of
+every side length in $(0,\sqrt{2\sqrt5-4}]$.
+For $t>1$, the first coordinates of $tP_2,tP_3$ exceed $1$.
+
+\subsection{A coordinate test for regularity}
+\label{app:coordinate-test}
+
+An affine map $F:\mathbb R^2\to\mathbb R^3$ given by
+$F(u,v)=\mathbf c+u\mathbf a+v\mathbf b$ is a similarity of
+ratio $R>0$ precisely when
+\begin{equation}
+ |\mathbf a|^2=|\mathbf b|^2=R^2,
+ \qquad \mathbf a\cdot\mathbf b=0.
+ \label{eq:app-regularity}
+\end{equation}
+Applied to a unit-circumradius regular $n$-gon, it gives a regular
+$n$-gon of side $2R\sin(\pi/n)$. Conversely, every spatial regular
+$n$-gon has this form. Face contacts give linear equations for $F$.
+
+The following observation simplifies two of the calculations.
+\begin{lemma}
+\label{lem:app-symmetry}
+Suppose $L>|M|>0$, $d>0$, and
+\[
+ LA+MB=LC-MD=q,\qquad AB+CD=0,\qquad
+ A^2+C^2=B^2+D^2+d^2.
+\]
+Then $A=C$ and $B=-D$.
+\end{lemma}
+\begin{proof}
+Eliminating $A,C$ from $AB+CD=0$ gives
+$(B+D)(q-M(B-D))=0$.
+If $B+D\ne0$, then $q=M(B-D)$, so
+$A=-MD/L$ and $C=MB/L$. Consequently,
+$A^2+C^2=(M/L)^2(B^2+D^2)<B^2+D^2$, a contradiction.
+Thus $B=-D$, and the contact equations give $A=C$.
+\end{proof}
+
+\subsection{The three heptagons}
+\label{app:heptagons}
+
+Write
+\[
+ \alpha=\frac{\pi}{7},\quad c=\cos\alpha,\quad
+ a=\sin3\alpha,\quad b=\cos3\alpha,\quad d=\frac1{1+c},
+\]
+and use the unit heptagon
+\[
+ p_j=\bigl(\sin((2j-1)\alpha),-\cos((2j-1)\alpha)\bigr),
+ \qquad 0\leq j\leq6.
+\]
+By Lemma~\ref{lem:heptagon-face-pattern} and its proof, we may put
+$p_0,p_1$ on $z=0$ and $p_4=(0,1)$ on $z=1$. Hence
+$z=d(v+c)$. The remaining assigned contacts are, up to reflection,
+\[
+\begin{array}{c|c|c}
+ &\text{first face pair}&\text{second face pair}\\
+\hline
+\mathrm{I}&\{2,3\}&\{5,6\}\\
+\mathrm{II}&\{2,3\}\mid\{6\}&\{5\}\\
+\mathrm{III}&\{2\}\mid\{5\}&\{3\}\mid\{6\}
+\end{array}
+\]
+A bar separates opposite faces. As in the lemma, each vertex is
+assigned to one face, so cube-edge contacts are included.
+
+\paragraph{Case I: four occupied faces.}
+The two other coordinate functions must have the form
+\[
+ x=\lambda(c-au-bv),\qquad
+ y=\mu(c+au-bv),\qquad \lambda,\mu>0.
+\]
+The mixed-product equation in~\eqref{eq:app-regularity} gives
+$ab(\lambda^2-\mu^2)=0$, so $\lambda=\mu$. The equality of the
+two squared lengths then gives
+\[
+ 2\lambda^2(a^2-b^2)=d^2.
+\]
+Since $a^2-b^2=c$ and $a^2=(1+c)/2$, we obtain
+\[
+ \lambda=\frac{1}{(1+c)\sqrt{2c}},\qquad
+ R^2=\frac{1}{2c(1+c)}.
+\]
+The coordinates are nonnegative on the heptagon, with
+$\max x=\max y=1/\sqrt{2c}<1$ and $0\leq z\leq1$.
+Thus this is an inscription of side
+$s_4=\sqrt2\sin\alpha/\sqrt{c(1+c)}$.
+Its plane is $x+y+Bz=A$, where
+\[
+ A=2\lambda c(1+b),\qquad B=\frac{2\lambda b}{d}.
+\]
+Here $0<A-B<A<1$, so the complete section is a quadrilateral.
+For example, $A<1$ follows from $c=1-2b^2$ and
+\[
+ (1+c)^2-2c(1+b)^2=2(1+b)^2(2b-1)^2>0.
+\]
+
+\paragraph{Case II: five occupied faces.}
+The two coordinates belonging to the two triples are
+\[
+ x=d(c-au-bv),\qquad z=d(v+c).
+\]
+Their contributions to the matrix of squared lengths are
+\[
+ d^2\begin{pmatrix}a^2&ab\\ab&1+b^2\end{pmatrix}.
+\]
+This matrix has eigenvalues $d^2(1-b)$ and $d^2(1+b)$.
+The remaining coordinate contributes a positive semidefinite
+matrix of rank one. To make the total matrix equal to $R^2I$,
+we must therefore have
+\[
+ R^2=d^2(1+b).
+\]
+The remaining coefficient vector is determined up to sign. One
+choice, with its translation fixed by the contact at $p_5$, is
+\[
+ y=d\sqrt{2b}\,(1-p_5\cdot(u,v)).
+\]
+Indeed, $p_5$ is a unit eigenvector for the smaller eigenvalue.
+This coordinate satisfies
+\[
+ 0\leq y\leq\sqrt{2b}<1.
+\]
+The other coordinates range from $0$ to $1$, and the specified
+contacts cover all seven vertices. Thus
+$s_5=2\sin\alpha\sqrt{1+b}/(1+c)$.
+For completeness, the cutting plane is
+\[
+ \gamma(x+z)+y=\eta,
+ \quad \gamma=\sqrt{\frac{b}{1-b}},
+ \quad \eta=d\sqrt{2b}+2dc\gamma.
+\]
+Writing $C=\cos2\alpha$, we also have
+$\eta=2\gamma(c+C)/(1+c)$. Since $C>1/2$, we have
+$\gamma<\eta<2\gamma$. Moreover, $b<1/4$ and $C<1/\sqrt2$ give
+\[
+ \eta<\frac{1+1/\sqrt2}{\sqrt3}<1.
+\]
+These inequalities show that this is a pentagonal section: $y=1$ does not meet the section, and
+$y=0$ cuts one corner off the square $0\leq x,z\leq1$.
+
+\paragraph{Case III: six occupied faces.}
+Put
+\[
+ S=\sin2\alpha+\sin3\alpha,\qquad
+ T=\cos2\alpha+\cos3\alpha.
+\]
+Choose $x(p_2)=1$, $x(p_5)=0$, $y(p_3)=1$, and $y(p_6)=0$.
+If $(A,B)$ and $(C,D)$ are the coefficient vectors of $x$ and $y$,
+these contacts imply
+\[
+ SA-TB=1,\qquad SC+TD=1.
+\]
+Lemma~\ref{lem:app-symmetry}, with $(L,M,q)=(S,-T,1)$,
+gives $(A,B)=(H,-v)$ and $(C,D)=(H,v)$.
+The supporting-line conditions give $H>0$, and regularity becomes
+\begin{equation}
+ SH+Tv=1,\qquad H^2-v^2=\frac{d^2}{2},\qquad R=\sqrt2H.
+ \label{eq:app-six-heptagon-system}
+\end{equation}
+
+The supporting-line conditions require
+\[
+ \tan\frac\alpha2\leq t:=\frac vH\leq\tan\frac{3\alpha}{2}.
+\]
+Since $H=1/(S+Tt)$, the remaining equation is $h(t)=1$, where
+\begin{equation}
+ h(t)=\frac{\sqrt2(1+c)\sqrt{1-t^2}}{S+Tt}
+     =\frac{\sqrt{1+c}\sqrt{1-t^2}}
+            {c+t\sin\alpha}.
+ \label{eq:app-heptagon-height}
+\end{equation}
+The numerator decreases and the denominator increases for $0<t<1$.
+Also,
+\[
+ h\left(\tan\frac\alpha2\right)=\sqrt{2c}>1,
+ \qquad h(1/\sqrt3)<1.
+\]
+The second inequality is equivalent to
+$\cos(\pi/3-2\alpha)>\cos\alpha$, since
+$\pi/3-2\alpha=\pi/21<\alpha$.
+As $1/\sqrt3<\tan(3\alpha/2)$, there is exactly one admissible
+solution, lying strictly between the supporting-line endpoints.
+The coordinate functions are
+\[
+\begin{aligned}
+ x(p)&=H\sin2\alpha+v\cos2\alpha+(H,-v)\cdot p,\\
+ y(p)&=H\sin3\alpha+v\cos3\alpha+(H,v)\cdot p,\\
+ z(p)&=d(p_v+c),
+\end{aligned}
+\]
+where $p_v$ is the second coordinate of $p$.
+The supporting-line conditions give $0\leq x,y,z\leq1$ and
+precisely the prescribed contacts. Each face contains a vertex in
+its relative interior, so the complete section is hexagonal.
+
+Eliminating $v$ from~\eqref{eq:app-six-heptagon-system} and simplifying gives
+\[
+ (1+c)\cos2\alpha\,H^2-2c\cos(\alpha/2)H+\frac{2-c}{2}=0.
+\]
+The admissible solution is the smaller root, namely the value
+$b$ in Theorem~\ref{thm:heptagon-classification}; the other root
+gives $v<0$. Hence $s_6=2\sqrt2H\sin\alpha$.
+The three cases exhaust the contact assignments and give exactly
+the three lengths in that theorem.
+
+\subsection{The tilted pentagon family}
+\label{app:tilted-pentagon}
+
+Put $\varphi=(1+\sqrt5)/2$ and $r=s/\sqrt2$. The vertices are
+\[
+\begin{aligned}
+ A&=(0,r,z),& E&=(r,0,z),\\
+ B&=(1-\varphi r,1,z/\varphi^2),&
+ D&=(1,1-\varphi r,z/\varphi^2),\\
+ C&=(\varphi(1-r),\varphi(1-r),0).
+\end{aligned}
+\]
+The equation $|AB|^2=|AE|^2=2r^2$ gives
+\begin{equation}
+ z^2=\varphi^2(-\varphi r^2+2\varphi^2r-2).
+ \label{eq:app-pentagon-height}
+\end{equation}
+Substitution makes all five sides equal to $\sqrt2r$ and all
+five diagonals equal to $\varphi\sqrt2r$. For $z>0$, the vertices
+lie in the plane
+\[
+ x+y+kz'=h,\qquad h=2\varphi(1-r),\qquad k=(h-r)/z,
+\]
+where $z'$ is the third coordinate. Thus the pentagon is regular.
+
+The smaller roots corresponding to $z=0$ and $z=1$ are
+\[
+ r_0=\varphi-\sqrt{3-\varphi},\qquad
+ r_{\max}=\varphi-\frac{\sqrt3}{\varphi}.
+\]
+They give $\sqrt2r_0=1/(\varphi\cos(\pi/20))=s_0$ and
+$\sqrt2r_{\max}=s_{\max}$ as in the main text.
+For $r_0<r\leq r_{\max}$, the height increases from $0$ to $1$,
+all coordinates belong to $[0,1]$, and every vertex stays on its
+prescribed wall or the floor. At $r_{\max}$, $A,E$ reach the
+ceiling. Hence this family realizes $(s_0,s_{\max}]$.
+
+The corner-contact condition is $k=h$, or
+\[
+ z=1-\frac{r}{2\varphi(1-r)}.
+\]
+On $[r_0,r_{\max}]$, the left side increases from $0$ to $1$,
+while the right side decreases and stays in $(0,1)$. There is
+therefore a unique solution, with
+$r\approx0.493$ and $s\approx0.697$.
+At this value, the top two vertices of the subsequent hexagonal
+section coincide, giving a pentagonal section.
+
+This proves maximality within the family. The global upper bound
+follows from Lemma~\ref{lem:decagonwidth}, proved in
+Appendix~\ref{app:decagonwidth} below.
+
+\subsection{The sharp diagonal-width bound}
+\label{app:decagonwidth}
+
+\begin{proof}[Proof of Lemma~\ref{lem:decagonwidth}]
+Set $\mathcal Q=\{\pm q_j:0\leq j<5\}$.
+These ten vectors form a regular decagon on the unit circle in
+their plane $P$. Put $a=\pi/10$, $c=\cos a$, $C=\cos2a$, and
+$S=\sin2a$, and define
+\[
+ \tau=\frac{\sqrt2}{3+\sqrt5-2\sqrt3},\qquad
+ w_0=\frac{\tau}{c},\qquad
+ k_0=\frac{\sqrt2\tau-C}{S}.
+\]
+Using $C=(1+\sqrt5)/4$ and $c^2=(5+\sqrt5)/8$, we obtain
+\begin{equation}
+ 0<w_0,k_0<1,\qquad w_0^2+k_0^2=1,\qquad
+ \tau<\min\{C,\sqrt3c/2\}.
+ \label{eq:app-decagon-constants}
+\end{equation}
+
+Choose an orthonormal basis minimizing
+\[
+ m=\max_{\substack{1\leq i\leq3\\q\in\mathcal Q}}
+       \langle e_i,q\rangle.
+\]
+Such a basis exists by compactness. Suppose, for a contradiction,
+that $m<\tau$. Let $n$ be a unit normal to $P$, and put
+$n_i=\langle e_i,n\rangle$ and $p_i=e_i-n_i n$.
+A decagon vertex is within angle $a$ of each nonzero $p_i$, so
+\[
+ c|p_i|\leq m<\tau<\sqrt3c/2.
+\]
+Thus $n_i^2>1/4$. Changing the signs of the basis vectors, we may
+assume $n_i>1/2$ for all $i$. In particular, none of the $p_i$
+is zero.
+
+\paragraph{A tied coordinate maximum.}
+Suppose some coordinate, say the third, is maximized at two
+decagon vertices. They are adjacent. Choose orthonormal coordinates
+$(u,v)$ in $P$ in which these vertices are $(\pm\sin a,c)$;
+then $(1,0)$ is also a vertex. After exchanging or reflecting
+coordinate axes, the embedding of $P$ has the form
+\[
+ (u,v)\longmapsto
+ (u\cos\psi-kv\sin\psi,\ u\sin\psi+kv\cos\psi,\ wv),
+\]
+where $0\leq\psi\leq\pi/4$, $w>0$, and $k=\sqrt{1-w^2}$.
+The third-coordinate bound gives $cw\leq m<\tau$, hence $k>k_0$.
+The vertices $(1,0)$ and $(C,-S)$ give
+\[
+ m\geq\cos\psi,\qquad
+ m\geq C\cos\psi+kS\sin\psi.
+\]
+Since $m<\tau<C=\cos2a$, we have $\psi>2a$.
+On $[2a,\pi/4]$, the function $C\cos\psi+kS\sin\psi$ is
+nonincreasing, because its derivative is at most
+$-C\sin\psi+S\cos\psi=\sin(2a-\psi)$.
+Consequently,
+\[
+ m\geq\frac{C+kS}{\sqrt2}
+   >\frac{C+k_0S}{\sqrt2}=\tau,
+\]
+a contradiction.
+
+\paragraph{All coordinate maxima are unique.}
+Let $u_i\in\mathcal Q$ uniquely maximize $\langle e_i,q\rangle$.
+We first determine their possible cyclic order. For $i\ne j$,
+\[
+ \cos\angle(p_i,p_j)
+ =-\frac{n_i n_j}{\sqrt{(1-n_i^2)(1-n_j^2)}}.
+\]
+Since $n_i^2>1/4$ and $n_i^2+n_j^2<3/4$, this cosine lies
+strictly between $-3/5$ and $-1/3$. For the first bound, use
+\[
+ \frac{xy}{(1-x)(1-y)}
+ \leq\left(\frac{x+y}{2-x-y}\right)^2
+ \quad(x,y>0,\ x+y<1).
+\]
+Thus the cyclic gaps between the $p_i$ lie between $108^\circ$
+and $144^\circ$; they surround the origin because
+$\sum_i n_i p_i=0$. Each $u_i$ is within $18^\circ$ of $p_i$.
+Their cyclic gaps are therefore strictly between $72^\circ$
+and $180^\circ$. As multiples of $36^\circ$ summing to $360^\circ$,
+they must be $108^\circ,108^\circ,144^\circ$.
+Relabel the axes so that these are the gaps from $u_1$ to $u_2$,
+from $u_2$ to $u_3$, and from $u_3$ to $u_1$, respectively.
+
+Under an infinitesimal rotation with angular vector $v$, the
+function $\langle e_i,u_i\rangle$ has derivative
+$v\cdot(u_i\times e_i)$. At a local minimum, there are weights
+$\lambda_i\geq0$, with $\sum_i\lambda_i=1$, supported on the
+coordinates attaining $m$, such that
+\[
+ \sum_i\lambda_i(u_i\times e_i)=0.
+\]
+Indeed, otherwise a separating vector would give a rotation
+strictly decreasing every active coordinate. Projecting this
+identity onto $P$ gives $\sum_i\lambda_i n_i u_i=0$.
+No two $u_i$ are parallel, so all three weights are positive;
+hence $\langle e_i,u_i\rangle=m$ for every $i$.
+
+The matrix
+\[
+ M=\sum_i\lambda_i u_i e_i^{\mathsf T}
+\]
+is symmetric by the rotation identity. Also $Mn=0$ and
+$Mp_i=\lambda_i u_i$. The triples $(p_i)$ and $(u_i)$ have the
+same cyclic order, so
+\[
+ \det(M|_P)
+ =\lambda_1\lambda_2
+   \frac{\det_P(u_1,u_2)}{\det_P(p_1,p_2)}>0.
+\]
+Its trace is $m>0$. Thus $M|_P$ is positive definite and $M$ is
+positive semidefinite. For every orthogonal transformation $T$,
+\begin{equation}
+ \sum_i\lambda_i\langle e_i,Tu_i\rangle
+ =\operatorname{tr}(TM)\leq\operatorname{tr}M=m,
+ \label{eq:app-decagon-trace}
+\end{equation}
+since, in an orthonormal eigenbasis of $M$, each diagonal entry
+of $T$ is at most $1$.
+
+Now set
+\[
+ A=\frac{-e_1+e_2}{\sqrt2},\qquad
+ B=-\frac{k_0(e_1+e_2)}{\sqrt2}+w_0e_3.
+\]
+These vectors are orthonormal by~\eqref{eq:app-decagon-constants}.
+The three unit vectors
+\[
+ v_1=-CA-SB,\qquad v_2=CA-SB,\qquad
+ v_3=\sin a\,A+cB
+\]
+have the same pairwise inner products as $u_1,u_2,u_3$.
+There is consequently an orthogonal $T$ with $Tu_i=v_i$.
+But
+\[
+ \langle e_1,v_1\rangle=\langle e_2,v_2\rangle
+ =\frac{C+k_0S}{\sqrt2}=\tau,
+ \qquad \langle e_3,v_3\rangle=cw_0=\tau.
+\]
+Equation~\eqref{eq:app-decagon-trace} then gives $\tau\leq m$,
+contradicting $m<\tau$. This proves the lemma.
+\end{proof}
+
+The bound is attained: for the orthonormal vectors $A,B$ above,
+the decagon $A\cos(j\pi/5)+B\sin(j\pi/5)$, $0\leq j<10$,
+has maximum absolute coordinate equal to $\tau$.
+
+\subsection{Why a three-fold symmetric equiangular hexagon does not work}
+\label{app:heptagon-threefold}
+
+The unoriented side directions of the hexagon and heptagon are
+spaced by $\pi/3$ and $\pi/7$, respectively. Thus at most one
+hexagon side contains a heptagon edge. Accommodating seven vertices
+requires all six sides to support the heptagon, exactly one along
+an edge.
+
+The heptagon's minimum widths occur exactly perpendicular to its
+edges: between successive edge normals, the width is a positive
+sinusoid, hence strictly concave, with equal endpoint values.
+The strip through the shared edge therefore has minimum width,
+while the other two strips have greater widths. This contradicts
+the equality of all three strip widths imposed by three-fold
+rotational symmetry.
+
+\subsection{The two octagons}
+\label{app:octagons}
+
+Put $a=\pi/8$, $c=\cos a$, $s=\sin a$, and $d=1/(2c)$.
+Use the unit octagon with vertices
+$(\pm c,\pm s)$ and $(\pm s,\pm c)$.
+
+For an even-sided regular polygon, a pair of opposite cube faces
+contains either at most two vertices or four vertices on two
+opposite polygon edges. Indeed, a supporting line opposite an
+edge is the line containing the opposite edge. Since $8>3\cdot2$,
+at least one pair contains four vertices. Arrange that this pair
+is the floor and ceiling, so
+\[
+ z=\frac12+dv.
+\]
+The four remaining vertices are $(\pm c,\pm s)$.
+
+A pair of walls can contain at most two of these four vertices,
+unless it contains both vertical edges and hence all four.
+If a wall contains two remaining vertices, they form a vertical
+edge. The other vertical edge must then lie either on the opposite
+wall or on a wall from the other coordinate direction. In the
+first case, the regularity equations force the unused coordinate
+to be constant. In the second, both wall-coordinate coefficient
+vectors are horizontal. In either case,
+\eqref{eq:app-regularity} gives $R=d$. The side length is therefore
+\[
+ 2R\sin a=\tan a=\sqrt2-1.
+\]
+Existence is given by doubling a square section.
+
+Otherwise each wall pair contains two opposite remaining vertices.
+Up to exchanging or reflecting coordinates, the contacts are
+\[
+ x(c,s)=1,\quad x(-c,-s)=0,\qquad
+ y(c,-s)=1,\quad y(-c,s)=0.
+\]
+Central symmetry fixes the translations of $x,y$ at $1/2$.
+Writing their coefficient vectors as $(A,B)$ and $(C,D)$, we have
+\[
+ cA+sB=\frac12,\qquad cC-sD=\frac12.
+\]
+Lemma~\ref{lem:app-symmetry}, with $(L,M,q)=(c,s,1/2)$,
+gives $(A,B)=(H,v)$ and $(C,D)=(H,-v)$, where $H>0$.
+Thus
+\begin{equation}
+ cH+sv=\frac12,\qquad H^2-v^2=\frac{d^2}{2},
+ \qquad R=\sqrt2H.
+ \label{eq:app-octagon-system}
+\end{equation}
+The supporting-line conditions require $0\leq v/H\leq1$.
+For $v\geq0$, the equation
+$c\sqrt{v^2+d^2/2}+sv=1/2$ has exactly one solution: its left
+side is strictly increasing, starts below $1/2$, and is unbounded.
+This solution has $0<v<H$, so the supporting conditions hold.
+Solving gives $R=c+1/\sqrt2-1$.
+
+The coordinates
+\[
+ x=\tfrac12+H\xi+v\eta,\qquad
+ y=\tfrac12+H\xi-v\eta,\qquad
+ z=\tfrac12+d\eta
+\]
+lie in $[0,1]$ on the unit octagon and give the eight prescribed
+contacts. The side length is $2s(c+1/\sqrt2-1)$, the second value
+in the main text. These contact alternatives exhaust all
+possibilities, including cube-edge contacts.
+
+For Figure~\ref{fig:octagon-tilts}, let $k=\tan\theta/\sqrt2$.
+The plane is $x-y+2k(z-1/2)=0$, and the floor and ceiling contacts give
+\[
+ R(k)=\frac{\sqrt{1+2k^2}}{2\cos(\pi/8)}.
+\]
+The wall-contact equation
+\[
+ \frac{\sqrt{1+2k^2}}{\sqrt2}+k\tan\frac\pi8=1
+\]
+has a strictly increasing left side for $k\geq0$. Its solution is
+$k=\cos(\pi/8)-1/2$, giving $\theta\approx30.94^\circ$ and the
+same circumradius as above.
+\end{document}

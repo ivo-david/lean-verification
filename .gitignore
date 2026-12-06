@@ -1,0 +1,4 @@
+# Lake build output and the downloaded Mathlib cache (several GB). Never commit.
+/.lake/
+/.audit/
+__pycache__/

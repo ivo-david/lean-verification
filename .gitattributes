@@ -1,0 +1,2 @@
+/reference/paper-source.txt -text
+/build.sh text eol=lf

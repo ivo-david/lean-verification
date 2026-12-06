@@ -1,0 +1,390 @@
+{
+  "status": "PASS",
+  "compiler": "Lean (version 4.35.0, x86_64-w64-windows-gnu, commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc, Release)",
+  "lean_flags": [
+    "-DautoImplicit=false",
+    "-DrelaxedAutoImplicit=false",
+    "-E",
+    "hasSorry"
+  ],
+  "dependencies": [
+    {
+      "name": "mathlib",
+      "revision": "56a005855ea17e0b0958f73ec801ae140b0a1679",
+      "tracked_files_clean": true,
+      "compiled_cache_present": true
+    },
+    {
+      "name": "plausible",
+      "revision": "dfa4f38190d07c37e315953e08b90fe2d95b3c24",
+      "tracked_files_clean": true,
+      "compiled_cache_present": true
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "d6b4c7be5be75ec4917c873ac50c756dc1436372",
+      "tracked_files_clean": true,
+      "compiled_cache_present": true
+    },
+    {
+      "name": "importGraph",
+      "revision": "a41f0e9a4dea23188ea9cc1c41ac9f8bbafe0b93",
+      "tracked_files_clean": true,
+      "compiled_cache_present": true
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "df72b022e558978a1c50264cfc4d7fec86fa8e04",
+      "tracked_files_clean": true,
+      "compiled_cache_present": true
+    },
+    {
+      "name": "aesop",
+      "revision": "4a174c490d8707121c4a9290800489f105d85e07",
+      "tracked_files_clean": true,
+      "compiled_cache_present": true
+    },
+    {
+      "name": "Qq",
+      "revision": "dce0ad79c486cb1fb504af04f953c3466b0c6db8",
+      "tracked_files_clean": true,
+      "compiled_cache_present": true
+    },
+    {
+      "name": "batteries",
+      "revision": "66e469188fe07963e5cf666c7d4433f45b8131c5",
+      "tracked_files_clean": true,
+      "compiled_cache_present": true
+    },
+    {
+      "name": "Cli",
+      "revision": "c24fe6078c630e89b489bffe59b3e20ac30d12c8",
+      "tracked_files_clean": true,
+      "compiled_cache_present": false
+    }
+  ],
+  "modules": [
+    {
+      "module": "NgonsOnCube.Defs",
+      "exit_code": 0,
+      "seconds": 15.27
+    },
+    {
+      "module": "NgonsOnCube.Statements",
+      "exit_code": 0,
+      "seconds": 15.08
+    },
+    {
+      "module": "NgonsOnCube.Basic",
+      "exit_code": 0,
+      "seconds": 15.71
+    },
+    {
+      "module": "NgonsOnCube.Triangle",
+      "exit_code": 0,
+      "seconds": 18.05
+    },
+    {
+      "module": "NgonsOnCube.Hexagon",
+      "exit_code": 0,
+      "seconds": 17.67
+    },
+    {
+      "module": "NgonsOnCube.Contact",
+      "exit_code": 0,
+      "seconds": 17.44
+    },
+    {
+      "module": "NgonsOnCube.Rigid",
+      "exit_code": 0,
+      "seconds": 17.75
+    },
+    {
+      "module": "NgonsOnCube.Nonagon",
+      "exit_code": 0,
+      "seconds": 16.37
+    },
+    {
+      "module": "NgonsOnCube.Dodecagon",
+      "exit_code": 0,
+      "seconds": 17.04
+    },
+    {
+      "module": "NgonsOnCube.Square",
+      "exit_code": 0,
+      "seconds": 16.37
+    },
+    {
+      "module": "NgonsOnCube.Frame",
+      "exit_code": 0,
+      "seconds": 15.15
+    },
+    {
+      "module": "NgonsOnCube.Octagon",
+      "exit_code": 0,
+      "seconds": 26.34
+    },
+    {
+      "module": "NgonsOnCube.Constants",
+      "exit_code": 0,
+      "seconds": 16.49
+    },
+    {
+      "module": "NgonsOnCube.Pentagon",
+      "exit_code": 0,
+      "seconds": 17.88
+    },
+    {
+      "module": "NgonsOnCube.TiltedPentagon",
+      "exit_code": 0,
+      "seconds": 23.7
+    },
+    {
+      "module": "NgonsOnCube.SinPoly",
+      "exit_code": 0,
+      "seconds": 15.85
+    },
+    {
+      "module": "NgonsOnCube.Heptagon",
+      "exit_code": 0,
+      "seconds": 19.76
+    },
+    {
+      "module": "NgonsOnCube.Heptagon6",
+      "exit_code": 0,
+      "seconds": 41.76
+    },
+    {
+      "module": "NgonsOnCube.OctagonCore",
+      "exit_code": 0,
+      "seconds": 37.59
+    },
+    {
+      "module": "NgonsOnCube.OctagonClass",
+      "exit_code": 0,
+      "seconds": 41.89
+    },
+    {
+      "module": "NgonsOnCube.HeptagonClass",
+      "exit_code": 0,
+      "seconds": 84.83
+    },
+    {
+      "module": "NgonsOnCube.SquareBound",
+      "exit_code": 0,
+      "seconds": 23.17
+    },
+    {
+      "module": "NgonsOnCube.ContactPatterns",
+      "exit_code": 0,
+      "seconds": 20.03
+    },
+    {
+      "module": "NgonsOnCube.OddContact",
+      "exit_code": 0,
+      "seconds": 24.37
+    },
+    {
+      "module": "NgonsOnCube.Decagon",
+      "exit_code": 0,
+      "seconds": 16.95
+    },
+    {
+      "module": "NgonsOnCube.DecagonClass",
+      "exit_code": 0,
+      "seconds": 16.0
+    },
+    {
+      "module": "NgonsOnCube.DecagonFinal",
+      "exit_code": 0,
+      "seconds": 16.16
+    },
+    {
+      "module": "NgonsOnCube.PentagonBound",
+      "exit_code": 0,
+      "seconds": 16.0
+    },
+    {
+      "module": "NgonsOnCube.Existence",
+      "exit_code": 0,
+      "seconds": 15.22
+    },
+    {
+      "module": "NgonsOnCube.Misc",
+      "exit_code": 0,
+      "seconds": 65.59
+    },
+    {
+      "module": "NgonsOnCube.WidthConst",
+      "exit_code": 0,
+      "seconds": 19.19
+    },
+    {
+      "module": "NgonsOnCube.WidthCompare",
+      "exit_code": 0,
+      "seconds": 23.67
+    },
+    {
+      "module": "NgonsOnCube.WidthFrame",
+      "exit_code": 0,
+      "seconds": 15.93
+    },
+    {
+      "module": "NgonsOnCube.WidthTie",
+      "exit_code": 0,
+      "seconds": 24.56
+    },
+    {
+      "module": "NgonsOnCube.WidthAngles",
+      "exit_code": 0,
+      "seconds": 20.94
+    },
+    {
+      "module": "NgonsOnCube.WidthDescent",
+      "exit_code": 0,
+      "seconds": 16.58
+    },
+    {
+      "module": "NgonsOnCube.WidthStat",
+      "exit_code": 0,
+      "seconds": 16.69
+    },
+    {
+      "module": "NgonsOnCube.WidthMain",
+      "exit_code": 0,
+      "seconds": 28.63
+    },
+    {
+      "module": "NgonsOnCube.PentagonFinal",
+      "exit_code": 0,
+      "seconds": 18.64
+    },
+    {
+      "module": "NgonsOnCube.SectionShapes",
+      "exit_code": 0,
+      "seconds": 30.75
+    },
+    {
+      "module": "NgonsOnCube.HexagonStrips",
+      "exit_code": 0,
+      "seconds": 51.07
+    },
+    {
+      "module": "NgonsOnCube.SectionInstances",
+      "exit_code": 0,
+      "seconds": 31.46
+    },
+    {
+      "module": "NgonsOnCube",
+      "exit_code": 0,
+      "seconds": 14.46
+    },
+    {
+      "module": "Audit",
+      "exit_code": 0,
+      "seconds": 14.55
+    },
+    {
+      "module": "AuditStrict",
+      "exit_code": 0,
+      "seconds": 173.7
+    }
+  ],
+  "modules_scanned": [
+    "NgonsOnCube",
+    "NgonsOnCube.Basic",
+    "NgonsOnCube.Constants",
+    "NgonsOnCube.Contact",
+    "NgonsOnCube.ContactPatterns",
+    "NgonsOnCube.Decagon",
+    "NgonsOnCube.DecagonClass",
+    "NgonsOnCube.DecagonFinal",
+    "NgonsOnCube.Defs",
+    "NgonsOnCube.Dodecagon",
+    "NgonsOnCube.Existence",
+    "NgonsOnCube.Frame",
+    "NgonsOnCube.Heptagon",
+    "NgonsOnCube.Heptagon6",
+    "NgonsOnCube.HeptagonClass",
+    "NgonsOnCube.Hexagon",
+    "NgonsOnCube.HexagonStrips",
+    "NgonsOnCube.Misc",
+    "NgonsOnCube.Nonagon",
+    "NgonsOnCube.Octagon",
+    "NgonsOnCube.OctagonClass",
+    "NgonsOnCube.OctagonCore",
+    "NgonsOnCube.OddContact",
+    "NgonsOnCube.Pentagon",
+    "NgonsOnCube.PentagonBound",
+    "NgonsOnCube.PentagonFinal",
+    "NgonsOnCube.Rigid",
+    "NgonsOnCube.SectionInstances",
+    "NgonsOnCube.SectionShapes",
+    "NgonsOnCube.SinPoly",
+    "NgonsOnCube.Square",
+    "NgonsOnCube.SquareBound",
+    "NgonsOnCube.Statements",
+    "NgonsOnCube.TiltedPentagon",
+    "NgonsOnCube.Triangle",
+    "NgonsOnCube.WidthAngles",
+    "NgonsOnCube.WidthCompare",
+    "NgonsOnCube.WidthConst",
+    "NgonsOnCube.WidthDescent",
+    "NgonsOnCube.WidthFrame",
+    "NgonsOnCube.WidthMain",
+    "NgonsOnCube.WidthStat",
+    "NgonsOnCube.WidthTie"
+  ],
+  "claims_proved": [
+    "atMostTwelve",
+    "decagonWidth",
+    "decagonWidthSharp",
+    "dodecagonUnique",
+    "doubling",
+    "heptagons",
+    "hexagonFamily",
+    "largestHexagon",
+    "largestPentagon",
+    "largestSquare",
+    "nonagon",
+    "octagons",
+    "parallelPentagonFamily",
+    "pentagonFamiliesOverlap",
+    "squareFamily",
+    "table10",
+    "table11",
+    "table12",
+    "table3",
+    "table4",
+    "table5",
+    "table6",
+    "table7",
+    "table7_distinct",
+    "table8",
+    "table8_distinct",
+    "table9",
+    "tiltedPentagonFamily",
+    "triangleBound",
+    "undecagon"
+  ],
+  "negative_tests": {
+    "admitted theorem before the scanner": "PASS",
+    "admitted theorem in an imported module": "PASS",
+    "named claim without a theorem": "PASS",
+    "admission after the scanner": "PASS",
+    "admission in Audit.lean": "PASS"
+  },
+  "audit_date": "2026-11-27",
+  "scope": "Audited proof snapshot before documentation and reference cleanup",
+  "scan_totals": {
+    "declarations": 1811,
+    "theorems": 1544,
+    "named_claims": 30
+  },
+  "selected_axiom_reports": 101,
+  "standard_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
